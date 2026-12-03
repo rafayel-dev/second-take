@@ -1,0 +1,959 @@
+{
+  "genres": [
+    {
+      "_id": "genre-drama",
+      "_type": "genre",
+      "name": "Drama",
+      "slug": { "_type": "slug", "current": "drama" },
+      "description": "Character-led dramas rooted in place, memory, and quiet emotional stakes."
+    },
+    {
+      "_id": "genre-comedy",
+      "_type": "genre",
+      "name": "Comedy",
+      "slug": { "_type": "slug", "current": "comedy" },
+      "description": "Wry, observant comedies shaped by conversation, timing, and human eccentricity."
+    },
+    {
+      "_id": "genre-documentary",
+      "_type": "genre",
+      "name": "Documentary",
+      "slug": { "_type": "slug", "current": "documentary" },
+      "description": "Observational nonfiction portraits of artists, towns, and vanishing crafts."
+    },
+    {
+      "_id": "genre-mystery",
+      "_type": "genre",
+      "name": "Mystery",
+      "slug": { "_type": "slug", "current": "mystery" },
+      "description": "Atmospheric chamber mysteries driven by patience, detail, and concealed histories."
+    },
+    {
+      "_id": "genre-romance",
+      "_type": "genre",
+      "name": "Romance",
+      "slug": { "_type": "slug", "current": "romance" },
+      "description": "Intimate stories of connection, timing, and second chances."
+    }
+  ],
+  "authors": [
+    {
+      "_id": "author-clara-bennett",
+      "_type": "author",
+      "name": "Clara Bennett",
+      "slug": { "_type": "slug", "current": "clara-bennett" },
+      "biography": "Chief film critic at Second Take, writing on coastal cinema, performance craft, and visual restraint."
+    },
+    {
+      "_id": "author-julian-mercer",
+      "_type": "author",
+      "name": "Julian Mercer",
+      "slug": { "_type": "slug", "current": "julian-mercer" },
+      "biography": "Senior staff critic specializing in dry European comedy, ensemble staging, and dialogue-driven cinema."
+    },
+    {
+      "_id": "author-maren-lindqvist",
+      "_type": "author",
+      "name": "Maren Lindqvist",
+      "slug": { "_type": "slug", "current": "maren-lindqvist" },
+      "biography": "Festival programmer and essayist covering contemporary world cinema, sound design, and nocturnal pacing."
+    },
+    {
+      "_id": "author-tomasz-kowalski",
+      "_type": "author",
+      "name": "Tomasz Kowalski",
+      "slug": { "_type": "slug", "current": "tomasz-kowalski" },
+      "biography": "Documentary and cinematography columnist focused on natural-light filmmaking and archival 35mm releases."
+    }
+  ],
+  "imageAssets": [
+    { "_id": "imageAsset-the-quiet-harbor", "_type": "sanity.imageAsset", "url": "/images/films/the-quiet-harbor.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-one-stop-away", "_type": "sanity.imageAsset", "url": "/images/films/one-stop-away.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-lanterns-in-the-rain", "_type": "sanity.imageAsset", "url": "/images/films/lanterns-in-the-rain.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-the-evening-ferry", "_type": "sanity.imageAsset", "url": "/images/films/the-evening-ferry.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-table-for-two", "_type": "sanity.imageAsset", "url": "/images/films/table-for-two.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-when-morning-comes", "_type": "sanity.imageAsset", "url": "/images/films/when-morning-comes.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-salt-and-chalk", "_type": "sanity.imageAsset", "url": "/images/films/salt-and-chalk.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-sunday-matinee", "_type": "sanity.imageAsset", "url": "/images/films/sunday-matinee.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-the-glass-conservatory", "_type": "sanity.imageAsset", "url": "/images/films/the-glass-conservatory.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-letter-from-bergen", "_type": "sanity.imageAsset", "url": "/images/films/letter-from-bergen.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-two-tickets-to-ostend", "_type": "sanity.imageAsset", "url": "/images/films/two-tickets-to-ostend.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-the-watchmakers-son", "_type": "sanity.imageAsset", "url": "/images/films/the-watchmakers-son.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-low-tide-orchestra", "_type": "sanity.imageAsset", "url": "/images/films/low-tide-orchestra.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-paper-boats", "_type": "sanity.imageAsset", "url": "/images/films/paper-boats.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-midnight-bakery", "_type": "sanity.imageAsset", "url": "/images/films/midnight-bakery.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-northbound-platform", "_type": "sanity.imageAsset", "url": "/images/films/northbound-platform.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } },
+    { "_id": "imageAsset-the-summer-archivist", "_type": "sanity.imageAsset", "url": "/images/films/the-summer-archivist.jpg", "metadata": { "dimensions": { "width": 1264, "height": 848 } } }
+  ],
+  "movies": [
+    {
+      "_id": "movie-the-quiet-harbor",
+      "_type": "movie",
+      "title": "The Quiet Harbor",
+      "slug": { "_type": "slug", "current": "the-quiet-harbor" },
+      "poster": {
+        "_type": "image",
+        "alt": "A woman in a dark coat standing on a wet stone pier looking across blue harbor water toward a glowing white lighthouse at dusk.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-the-quiet-harbor" }
+      },
+      "heroImage": {
+        "_type": "image",
+        "alt": "Lighthouse keeper gazing over the evening inlet toward the illuminated headland lighthouse in The Quiet Harbor.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-the-quiet-harbor" }
+      },
+      "releaseYear": 2026,
+      "genre": { "_type": "reference", "_ref": "genre-drama" },
+      "runtime": 104,
+      "synopsis": "Returning home to a fading coastal town, a lighthouse keeper finds letters lost at sea.",
+      "editorialNote": "Selected as this season's Editor's Pick for its patient maritime framing, acoustic stillness, and remarkable late-act restraint.",
+      "featured": true,
+      "editorPick": true,
+      "displayOrder": 1,
+      "publishedAt": "2026-03-14T10:00:00Z",
+      "seoTitle": "The Quiet Harbor (2026) — Review & Film Notes | Second Take",
+      "seoDescription": "Returning home to a fading coastal town, a lighthouse keeper finds letters lost at sea. Read Clara Bennett's review on Second Take."
+    },
+    {
+      "_id": "movie-one-stop-away",
+      "_type": "movie",
+      "title": "One Stop Away",
+      "slug": { "_type": "slug", "current": "one-stop-away" },
+      "poster": {
+        "_type": "image",
+        "alt": "Two older women in colorful coats sitting side by side inside a weathered coastal bus shelter overlooking the sea.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-one-stop-away" }
+      },
+      "releaseYear": 2025,
+      "genre": { "_type": "reference", "_ref": "genre-comedy" },
+      "runtime": 96,
+      "synopsis": "Two retired neighbors miss the Tuesday coastal coach and spend an afternoon trading confessions at an empty headland shelter.",
+      "editorialNote": "A razor-sharp two-hander carried by dry coastal wit, weathered charm, and a single unforgettable suitcase.",
+      "featured": true,
+      "editorPick": false,
+      "displayOrder": 2,
+      "publishedAt": "2025-11-08T10:00:00Z"
+    },
+    {
+      "_id": "movie-lanterns-in-the-rain",
+      "_type": "movie",
+      "title": "Lanterns in the Rain",
+      "slug": { "_type": "slug", "current": "lanterns-in-the-rain" },
+      "poster": {
+        "_type": "image",
+        "alt": "A woman holding a canvas bag in a wet cobblestone courtyard beneath glowing warm paper lanterns and an open doorway.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-lanterns-in-the-rain" }
+      },
+      "releaseYear": 2025,
+      "genre": { "_type": "reference", "_ref": "genre-drama" },
+      "runtime": 112,
+      "synopsis": "Over one rain-soaked festival weekend, an estranged translator returns to her late uncle's courtyard bookshop.",
+      "editorialNote": "Luminous amber lighting and unhurried dialogue turn a single courtyard into a portrait of unspoken reconciliation.",
+      "featured": true,
+      "editorPick": false,
+      "displayOrder": 3,
+      "publishedAt": "2025-09-22T10:00:00Z"
+    },
+    {
+      "_id": "movie-the-evening-ferry",
+      "_type": "movie",
+      "title": "The Evening Ferry",
+      "slug": { "_type": "slug", "current": "the-evening-ferry" },
+      "poster": {
+        "_type": "image",
+        "alt": "Two silhouetted passengers leaning on the wet railing of a small wooden ferry deck against a pink-orange dusk sky.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-the-evening-ferry" }
+      },
+      "releaseYear": 2024,
+      "genre": { "_type": "reference", "_ref": "genre-drama" },
+      "runtime": 98,
+      "synopsis": "On the final winter crossing between two northern islands, a deckhand and a departing teacher share the last forty minutes of twilight.",
+      "editorialNote": "Shot mostly during authentic blue hour on open water, capturing the cadence of engine hum and distant surf.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 4,
+      "publishedAt": "2024-10-18T10:00:00Z"
+    },
+    {
+      "_id": "movie-table-for-two",
+      "_type": "movie",
+      "title": "Table for Two",
+      "slug": { "_type": "slug", "current": "table-for-two" },
+      "poster": {
+        "_type": "image",
+        "alt": "A young woman and an older man laughing over coffee beside a rain-streaked harbor cafe window with a red wool scarf on the table.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-table-for-two" }
+      },
+      "releaseYear": 2023,
+      "genre": { "_type": "reference", "_ref": "genre-comedy" },
+      "runtime": 91,
+      "synopsis": "Every Thursday afternoon at a harbor cafe, an architect and his sharpest critic try to settle a decade-old wager over espresso.",
+      "editorialNote": "Warm, conversational comedy that finds genuine affection inside gentle generational sparring.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 5,
+      "publishedAt": "2023-11-12T10:00:00Z"
+    },
+    {
+      "_id": "movie-when-morning-comes",
+      "_type": "movie",
+      "title": "When Morning Comes",
+      "slug": { "_type": "slug", "current": "when-morning-comes" },
+      "poster": {
+        "_type": "image",
+        "alt": "A young man in a dark wool coat walking up a wet cobblestone lane away from moored harbor boats at pale sunrise.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-when-morning-comes" }
+      },
+      "releaseYear": 2024,
+      "genre": { "_type": "reference", "_ref": "genre-drama" },
+      "runtime": 108,
+      "synopsis": "After years aboard merchant vessels, a young sailor walks the quiet streets of his hometown before dawn to decide whether to stay.",
+      "editorialNote": "Screened out of competition in late autumn; full critical rating pending wide theatrical release.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 6,
+      "publishedAt": "2024-06-05T10:00:00Z"
+    },
+    {
+      "_id": "movie-salt-and-chalk",
+      "_type": "movie",
+      "title": "Salt and Chalk",
+      "slug": { "_type": "slug", "current": "salt-and-chalk" },
+      "poster": {
+        "_type": "image",
+        "alt": "An elderly painter seated on a folding wooden stool with an easel facing towering white chalk sea cliffs.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-salt-and-chalk" }
+      },
+      "releaseYear": 2025,
+      "genre": { "_type": "reference", "_ref": "genre-documentary" },
+      "runtime": 88,
+      "synopsis": "An intimate portrait following eighty-year-old plein-air painter Henrik Lind across four seasons along the eroding chalk cliffs.",
+      "editorialNote": "Quietly hypnotic nonfiction where palette-knife scrapes carry as much rhythm as the incoming tide.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 7,
+      "publishedAt": "2025-05-19T10:00:00Z"
+    },
+    {
+      "_id": "movie-sunday-matinee",
+      "_type": "movie",
+      "title": "Sunday Matinee",
+      "slug": { "_type": "slug", "current": "sunday-matinee" },
+      "poster": {
+        "_type": "image",
+        "alt": "Two friends standing beneath an art-deco neighborhood cinema marquee on a rainy afternoon.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-sunday-matinee" }
+      },
+      "releaseYear": 2024,
+      "genre": { "_type": "reference", "_ref": "genre-comedy" },
+      "runtime": 94,
+      "synopsis": "Two projectionists race to stage an improvised double bill after an autumn storm knocks out every major theater in town.",
+      "editorialNote": "A breezy love letter to neighborhood repertory screens and handwritten ticket stubs.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 8,
+      "publishedAt": "2024-04-07T10:00:00Z"
+    },
+    {
+      "_id": "movie-the-glass-conservatory",
+      "_type": "movie",
+      "title": "The Glass Conservatory",
+      "slug": { "_type": "slug", "current": "the-glass-conservatory" },
+      "poster": {
+        "_type": "image",
+        "alt": "A botanist tending ferns inside a misted Victorian glass conservatory lit by a warm amber lamp at dusk.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-the-glass-conservatory" }
+      },
+      "releaseYear": 2023,
+      "genre": { "_type": "reference", "_ref": "genre-mystery" },
+      "runtime": 116,
+      "synopsis": "Cataloging a private botanical estate after its owner's disappearance, a curator discovers coded field notes pressed inside rare fern folios.",
+      "editorialNote": "Lush condensation, creaking ironwork, and an unhurried literary mystery that rewards close attention.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 9,
+      "publishedAt": "2023-09-14T10:00:00Z"
+    },
+    {
+      "_id": "movie-letter-from-bergen",
+      "_type": "movie",
+      "title": "Letter from Bergen",
+      "slug": { "_type": "slug", "current": "letter-from-bergen" },
+      "poster": {
+        "_type": "image",
+        "alt": "A woman in a wool coat reading a handwritten letter inside a vintage wooden train carriage beside misty fjords.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-letter-from-bergen" }
+      },
+      "releaseYear": 2025,
+      "genre": { "_type": "reference", "_ref": "genre-romance" },
+      "runtime": 102,
+      "synopsis": "Opening an unposted letter found inside a secondhand coat pocket, a violinist boards the morning rail line west toward Bergen.",
+      "editorialNote": "Delicate chamber romance carried by rain-flecked train windows and a wistful acoustic score.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 10,
+      "publishedAt": "2025-02-20T10:00:00Z"
+    },
+    {
+      "_id": "movie-two-tickets-to-ostend",
+      "_type": "movie",
+      "title": "Two Tickets to Ostend",
+      "slug": { "_type": "slug", "current": "two-tickets-to-ostend" },
+      "poster": {
+        "_type": "image",
+        "alt": "A man and woman in mismatched raincoats carrying vintage leather suitcases along a windswept cobblestone pier.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-two-tickets-to-ostend" }
+      },
+      "releaseYear": 2022,
+      "genre": { "_type": "reference", "_ref": "genre-comedy" },
+      "runtime": 89,
+      "synopsis": "Strangers forced to share a misplaced luggage claim spend forty-eight blustery hours tracking down the wrong wedding in Ostend.",
+      "editorialNote": "Deadpan physical comedy with coastal wind doing half the comedic heavy lifting.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 11,
+      "publishedAt": "2022-08-30T10:00:00Z"
+    },
+    {
+      "_id": "movie-the-watchmakers-son",
+      "_type": "movie",
+      "title": "The Watchmaker's Son",
+      "slug": { "_type": "slug", "current": "the-watchmakers-son" },
+      "poster": {
+        "_type": "image",
+        "alt": "A craftsman bent over brass clockwork gears at an oak workbench lit by a green-shaded lamp.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-the-watchmakers-son" }
+      },
+      "releaseYear": 2023,
+      "genre": { "_type": "reference", "_ref": "genre-drama" },
+      "runtime": 119,
+      "synopsis": "Taking over his father's quiet horology workshop, a restless cellist learns how patience measures more than mechanical time.",
+      "editorialNote": "Precision craft and tactile sound design compensate for a deliberately subdued third act.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 12,
+      "publishedAt": "2023-03-11T10:00:00Z"
+    },
+    {
+      "_id": "movie-low-tide-orchestra",
+      "_type": "movie",
+      "title": "Low Tide Orchestra",
+      "slug": { "_type": "slug", "current": "low-tide-orchestra" },
+      "poster": {
+        "_type": "image",
+        "alt": "Four brass musicians rehearsing on folding chairs inside an open stone seaside bandstand overlooking gray waves.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-low-tide-orchestra" }
+      },
+      "releaseYear": 2022,
+      "genre": { "_type": "reference", "_ref": "genre-documentary" },
+      "runtime": 84,
+      "synopsis": "Four retired shipyard brass players rehearse every Sunday at low tide ahead of their coastal bandstand's centenary concert.",
+      "editorialNote": "Affectionate observational filmmaking with salt-air humor and warm brass acoustics.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 13,
+      "publishedAt": "2022-06-15T10:00:00Z"
+    },
+    {
+      "_id": "movie-paper-boats",
+      "_type": "movie",
+      "title": "Paper Boats",
+      "slug": { "_type": "slug", "current": "paper-boats" },
+      "poster": {
+        "_type": "image",
+        "alt": "Two children crouching by a puddle on a harbor stone quay launching folded paper boats in morning mist.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-paper-boats" }
+      },
+      "releaseYear": 2021,
+      "genre": { "_type": "reference", "_ref": "genre-drama" },
+      "runtime": 95,
+      "synopsis": "During the final summer before a ferry dock closes, two siblings build a miniature regatta from leftover newspaper broadsheets.",
+      "editorialNote": "Sincere and visually tender, though its episodic middle struggles to sustain momentum.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 14,
+      "publishedAt": "2021-09-02T10:00:00Z"
+    },
+    {
+      "_id": "movie-midnight-bakery",
+      "_type": "movie",
+      "title": "Midnight Bakery",
+      "slug": { "_type": "slug", "current": "midnight-bakery" },
+      "poster": {
+        "_type": "image",
+        "alt": "A baker dusting flour over rustic sourdough loaves on a wooden table before dawn.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-midnight-bakery" }
+      },
+      "releaseYear": 2026,
+      "genre": { "_type": "reference", "_ref": "genre-romance" },
+      "runtime": 99,
+      "synopsis": "Between the final night tram and the five-o'clock ferry whistle, an overnight baker and a harbor meteorologist share warm rye and silence.",
+      "editorialNote": "Festival premiere dispatch; formal scored review scheduled upon autumn theatrical release.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 15,
+      "publishedAt": "2026-04-02T10:00:00Z"
+    },
+    {
+      "_id": "movie-northbound-platform",
+      "_type": "movie",
+      "title": "Northbound Platform",
+      "slug": { "_type": "slug", "current": "northbound-platform" },
+      "poster": {
+        "_type": "image",
+        "alt": "A lone traveler sitting on a weathered timber bench on a misty rural railway platform under a single warm station lamp.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-northbound-platform" }
+      },
+      "releaseYear": 2026,
+      "genre": { "_type": "reference", "_ref": "genre-mystery" },
+      "runtime": 107,
+      "synopsis": "A night-shift stationmaster investigates why an unscheduled sleeper train continues to signal a shuttered timber junction.",
+      "editorialNote": "Early preview screening note; full scored critique awaiting press embargo lift.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 16,
+      "publishedAt": "2026-02-27T10:00:00Z"
+    },
+    {
+      "_id": "movie-the-summer-archivist",
+      "_type": "movie",
+      "title": "The Summer Archivist",
+      "slug": { "_type": "slug", "current": "the-summer-archivist" },
+      "poster": {
+        "_type": "image",
+        "alt": "A gloved film archivist inspecting a 35mm celluloid film strip over a glowing lightbox surrounded by metal film canisters.",
+        "asset": { "_type": "reference", "_ref": "imageAsset-the-summer-archivist" }
+      },
+      "releaseYear": 2025,
+      "genre": { "_type": "reference", "_ref": "genre-documentary" },
+      "runtime": 92,
+      "synopsis": "Inside a municipal basement vault, a restoration team rescues forgotten 16mm coastal travelogues from the 1960s.",
+      "editorialNote": "Catalog note only; archival restoration tour screening unrated by editorial policy.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 17,
+      "publishedAt": "2025-07-11T10:00:00Z"
+    },
+    {
+      "_id": "movie-after-the-regatta",
+      "_type": "movie",
+      "title": "After the Regatta",
+      "slug": { "_type": "slug", "current": "after-the-regatta" },
+      "poster": null,
+      "releaseYear": 2026,
+      "genre": { "_type": "reference", "_ref": "genre-drama" },
+      "runtime": 101,
+      "synopsis": "Following a quiet coastal rowing championship, three siblings clean out their late coach's lakeside boathouse before winter.",
+      "editorialNote": "Work-in-progress festival selection; official production stills and scored critique pending.",
+      "featured": false,
+      "editorPick": false,
+      "displayOrder": 18,
+      "publishedAt": "2026-04-10T10:00:00Z"
+    }
+  ],
+  "reviews": [
+    {
+      "_id": "review-where-the-tide-keeps-secrets",
+      "_type": "review",
+      "title": "Where the tide keeps secrets",
+      "slug": { "_type": "slug", "current": "where-the-tide-keeps-secrets" },
+      "movie": { "_type": "reference", "_ref": "movie-the-quiet-harbor" },
+      "author": { "_type": "reference", "_ref": "author-clara-bennett" },
+      "rating": 4,
+      "storyRating": 4.5,
+      "performancesRating": 4,
+      "visualsRating": 3.5,
+      "excerpt": "With salt in its air and grief at its heart, The Quiet Harbor finds poetry in a lighthouse keeper's daily rituals.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "qh-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "qh-1a",
+              "text": "With salt in its air and grief at its heart, The Quiet Harbor finds poetry in a lighthouse keeper’s daily rituals. A cache of unsent letters draws her back into the life of the town she left behind. Small gestures carry the story, while the patient camera lets sea and silence say what its characters cannot.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "spoilerText": "In the closing reel, Clara finally opens the weathered cedar box inside the lantern room and discovers that her father never mailed the letters because each recipient had already left the headland years earlier. Rather than forcing a melodramatic confrontation on the jetty, the film lets her place the final envelope beside the harbor bell at dawn before relighting the lamp for the incoming trawlers.",
+      "publishedAt": "2026-03-16T09:00:00Z",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "_id": "review-bench-at-st-ives",
+      "_type": "review",
+      "title": "Two coats, one timetable, and impeccable timing",
+      "slug": { "_type": "slug", "current": "two-coats-one-timetable" },
+      "movie": { "_type": "reference", "_ref": "movie-one-stop-away" },
+      "author": { "_type": "reference", "_ref": "author-julian-mercer" },
+      "rating": 4,
+      "storyRating": 4,
+      "performancesRating": 4.5,
+      "visualsRating": 3.5,
+      "excerpt": "One Stop Away extracts unexpected warmth and dry laughter from two neighbors stranded along a windswept coastal road.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "osa-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "osa-1a",
+              "text": "Rarely does a comedy trust an unmoving wooden bench as deeply as One Stop Away. Framed mostly from across the tarmac while Atlantic gusts rattle the corrugated roof, two lifelong neighbors turn a missed bus into a masterclass in understated timing.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "osa-2",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "osa-2a",
+              "text": "Neither performer reaches for broad punchlines. Instead, every thermos pour and sideways glance builds toward an ending that feels earned by decades of shared coastal quiet.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "spoilerText": "When the 4:15 bus finally rounds the headland, neither woman stands up—revealing that both had secretly planned to skip the parish committee meeting and take the late return coach home together.",
+      "publishedAt": "2025-11-10T09:00:00Z",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "_id": "review-warm-paper-wet-stone",
+      "_type": "review",
+      "title": "Warm paper over wet stone",
+      "slug": { "_type": "slug", "current": "warm-paper-over-wet-stone" },
+      "movie": { "_type": "reference", "_ref": "movie-lanterns-in-the-rain" },
+      "author": { "_type": "reference", "_ref": "author-maren-lindqvist" },
+      "rating": 4,
+      "storyRating": 4,
+      "performancesRating": 4,
+      "visualsRating": 4,
+      "excerpt": "A quiet courtyard bookshop becomes an anchor for memory during three days of continuous autumn rain.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "litr-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "litr-1a",
+              "text": "Lanterns in the Rain understands how weather rearranges a town's social geometry. Under strings of amber paper globes suspended across wet slate alleys, its characters speak only when the rain eases enough to make room for honesty.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "spoilerText": "The unsigned marginalia found inside the shop's Catalan edition turns out to belong to her mother's youth rather than her uncle's—reframing the entire inheritance dispute as an act of quiet protection.",
+      "publishedAt": "2025-09-25T09:00:00Z",
+      "featured": true,
+      "status": "published"
+    },
+    {
+      "_id": "review-forty-minutes-before-landfall",
+      "_type": "review",
+      "title": "Forty minutes before landfall",
+      "slug": { "_type": "slug", "current": "forty-minutes-before-landfall" },
+      "movie": { "_type": "reference", "_ref": "movie-the-evening-ferry" },
+      "author": { "_type": "reference", "_ref": "author-tomasz-kowalski" },
+      "rating": 3.5,
+      "storyRating": 3.5,
+      "performancesRating": 3.5,
+      "visualsRating": 4,
+      "excerpt": "Photographed during real twilight crossings, The Evening Ferry lingers beautifully on deck even when its script plays it safe.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "tef-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "tef-1a",
+              "text": "The Evening Ferry belongs first to its camera and sound recordist. Wet deck planks catch the amber cabin lamps while the sea settles into deep pewter twilight. Its brief exchanges occasionally feel overly rehearsed, yet the sense of transit never falters.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "spoilerText": "Before docking at the mainland slipway, the deckhand hands over the folded brass timetable he kept from their first crossing seven winters ago.",
+      "publishedAt": "2024-10-21T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "_id": "review-thursday-at-the-harbor-window",
+      "_type": "review",
+      "title": "Thursdays at the harbor window",
+      "slug": { "_type": "slug", "current": "thursdays-at-the-harbor-window" },
+      "movie": { "_type": "reference", "_ref": "movie-table-for-two" },
+      "author": { "_type": "reference", "_ref": "author-julian-mercer" },
+      "rating": 3.5,
+      "storyRating": 3.5,
+      "performancesRating": 4,
+      "visualsRating": 3,
+      "excerpt": "Table for Two thrives on conversational rhythm and warm cafe atmosphere, even if its stakes remain purposefully modest.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "tft-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "tft-1a",
+              "text": "Set almost entirely at a single oak table beside a rain-streaked window, Table for Two lives or dies by vocal cadence. Both leads have effortless rapport, turning architectural rivalry into genuine affection over cooling porcelain cups.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "spoilerText": "The mystery wager isn't about the civic pier contract at all—he had secretly nominated her bridge design for the regional preservation prize months earlier.",
+      "publishedAt": "2023-11-15T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "_id": "review-white-cliffs-and-linseed",
+      "_type": "review",
+      "title": "White cliffs and linseed oil",
+      "slug": { "_type": "slug", "current": "white-cliffs-and-linseed" },
+      "movie": { "_type": "reference", "_ref": "movie-salt-and-chalk" },
+      "author": { "_type": "reference", "_ref": "author-tomasz-kowalski" },
+      "rating": 3.5,
+      "storyRating": 3.5,
+      "performancesRating": 3.5,
+      "visualsRating": 4,
+      "excerpt": "A gentle seasonal study of perseverance along vanishing coastal chalk.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "sac-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "sac-1a",
+              "text": "Salt and Chalk avoids biographical clutter, watching instead how wind, mist, and failing daylight dictate every brush stroke along the cliff edge.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "publishedAt": "2025-05-24T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "_id": "review-saving-the-second-reel",
+      "_type": "review",
+      "title": "Saving the second reel before curfew",
+      "slug": { "_type": "slug", "current": "saving-the-second-reel" },
+      "movie": { "_type": "reference", "_ref": "movie-sunday-matinee" },
+      "author": { "_type": "reference", "_ref": "author-clara-bennett" },
+      "rating": 3.5,
+      "storyRating": 3.5,
+      "performancesRating": 3.5,
+      "visualsRating": 3.5,
+      "excerpt": "A buoyant ode to neighborhood repertory cinema and improvised community spirit.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "sm-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "sm-1a",
+              "text": "Sunday Matinee moves with the warmth of a handwritten marquee—slight in plot, generous in detail, and wonderfully attentive to the folks who keep small rooms lit.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "publishedAt": "2024-04-12T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "_id": "review-notes-behind-the-glass",
+      "_type": "review",
+      "title": "Notes pressed behind the glass",
+      "slug": { "_type": "slug", "current": "notes-pressed-behind-the-glass" },
+      "movie": { "_type": "reference", "_ref": "movie-the-glass-conservatory" },
+      "author": { "_type": "reference", "_ref": "author-maren-lindqvist" },
+      "rating": 3.5,
+      "storyRating": 3.5,
+      "performancesRating": 3,
+      "visualsRating": 4,
+      "excerpt": "Atmospheric botanical mystery built on textures, whispers, and lantern shadows.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "tgc-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "tgc-1a",
+              "text": "Though its final puzzle resolves neatly, The Glass Conservatory casts an entrancing humid spell across every iron-framed room.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "publishedAt": "2023-09-20T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "_id": "review-westbound-through-mist",
+      "_type": "review",
+      "title": "Westbound through rain and fjord mist",
+      "slug": { "_type": "slug", "current": "westbound-through-mist" },
+      "movie": { "_type": "reference", "_ref": "movie-letter-from-bergen" },
+      "author": { "_type": "reference", "_ref": "author-clara-bennett" },
+      "rating": 3,
+      "storyRating": 3,
+      "performancesRating": 3,
+      "visualsRating": 3.5,
+      "excerpt": "Wistful epistolary romance carried by scenic rail cinematography.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "lfb-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "lfb-1a",
+              "text": "Letter from Bergen wears its romantic nostalgia openly, relying on train-car acoustics and gorgeous fjord light when its mystery grows predictable.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "publishedAt": "2025-02-26T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "_id": "review-wrong-wedding-right-pier",
+      "_type": "review",
+      "title": "Wrong wedding, right pier",
+      "slug": { "_type": "slug", "current": "wrong-wedding-right-pier" },
+      "movie": { "_type": "reference", "_ref": "movie-two-tickets-to-ostend" },
+      "author": { "_type": "reference", "_ref": "author-julian-mercer" },
+      "rating": 3,
+      "storyRating": 3,
+      "performancesRating": 3.5,
+      "visualsRating": 2.5,
+      "excerpt": "Breezy coastal farce elevated by game performers battling sea wind.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "tto-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "tto-1a",
+              "text": "An agreeable seaside caper whose mismatched travelers quickly find genuine screwball chemistry.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "publishedAt": "2022-09-05T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "_id": "review-brass-gears-and-patience",
+      "_type": "review",
+      "title": "Brass gears and inherited patience",
+      "slug": { "_type": "slug", "current": "brass-gears-and-patience" },
+      "movie": { "_type": "reference", "_ref": "movie-the-watchmakers-son" },
+      "author": { "_type": "reference", "_ref": "author-tomasz-kowalski" },
+      "rating": 3,
+      "storyRating": 3,
+      "performancesRating": 3,
+      "visualsRating": 3.5,
+      "excerpt": "Tactile craft drama that shines brightest inside its quiet workshop scenes.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "tws-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "tws-1a",
+              "text": "The ticking soundscape and macro lens work along the oak bench elevate a familiar story of familial reconciliation.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "publishedAt": "2023-03-18T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "_id": "review-rehearsal-at-low-water",
+      "_type": "review",
+      "title": "Rehearsal at low water",
+      "slug": { "_type": "slug", "current": "rehearsal-at-low-water" },
+      "movie": { "_type": "reference", "_ref": "movie-low-tide-orchestra" },
+      "author": { "_type": "reference", "_ref": "author-maren-lindqvist" },
+      "rating": 3,
+      "storyRating": 3,
+      "performancesRating": 3.5,
+      "visualsRating": 3,
+      "excerpt": "Warm-hearted community documentary with joyful seaside brass rehearsals.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "lto-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "lto-1a",
+              "text": "Though modest in scope, Low Tide Orchestra finds deep camaraderie in four neighbors tuning horns against the North Sea wind.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "publishedAt": "2022-06-22T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    },
+    {
+      "_id": "review-folded-newsprint-on-water",
+      "_type": "review",
+      "title": "Folded newsprint on morning water",
+      "slug": { "_type": "slug", "current": "folded-newsprint-on-water" },
+      "movie": { "_type": "reference", "_ref": "movie-paper-boats" },
+      "author": { "_type": "reference", "_ref": "author-clara-bennett" },
+      "rating": 2.5,
+      "storyRating": 2.5,
+      "performancesRating": 2.5,
+      "visualsRating": 3,
+      "excerpt": "Tender childhood photography slightly outpaced by sentimental script turns.",
+      "reviewBody": [
+        {
+          "_type": "block",
+          "_key": "pb-1",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pb-1a",
+              "text": "Paper Boats captures early-morning quay textures convincingly, even as its adult subplot leans too heavily on tidy coincidence.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "publishedAt": "2021-09-08T09:00:00Z",
+      "featured": false,
+      "status": "published"
+    }
+  ],
+  "editorialPages": [
+    {
+      "_id": "editorialPage-home",
+      "_type": "editorialPage",
+      "title": "Second Take",
+      "slug": { "_type": "slug", "current": "home" },
+      "seoTitle": "Second Take — Independent Film Reviews & Editorial Discovery",
+      "seoDescription": "Independent film criticism, editor's picks, and thoughtful cinema discovery curated on Second Take.",
+      "sections": [
+        {
+          "_key": "home-hero",
+          "_type": "heroBlock",
+          "eyebrow": "EDITOR'S PICK",
+          "ctaLabel": "Read reviews",
+          "featuredMovie": { "_type": "reference", "_ref": "movie-the-quiet-harbor" }
+        },
+        {
+          "_key": "home-discover",
+          "_type": "filmCollectionBlock",
+          "heading": "Discover films",
+          "subtitle": "",
+          "layout": "grid",
+          "itemsPerPage": 6,
+          "showFilters": true,
+          "showPagination": true
+        }
+      ]
+    },
+    {
+      "_id": "editorialPage-films",
+      "_type": "editorialPage",
+      "title": "Films",
+      "slug": { "_type": "slug", "current": "films" },
+      "seoTitle": "Films Index | Second Take",
+      "seoDescription": "Browse the complete Second Take catalog of independent films, ratings, and editorial reviews.",
+      "sections": [
+        {
+          "_key": "films-hero",
+          "_type": "heroBlock",
+          "eyebrow": "EDITOR'S PICK",
+          "ctaLabel": "Read reviews",
+          "featuredMovie": { "_type": "reference", "_ref": "movie-the-quiet-harbor" }
+        },
+        {
+          "_key": "films-discover",
+          "_type": "filmCollectionBlock",
+          "heading": "Discover films",
+          "subtitle": "",
+          "layout": "list",
+          "itemsPerPage": 6,
+          "showFilters": true,
+          "showPagination": true
+        }
+      ]
+    },
+    {
+      "_id": "editorialPage-reel",
+      "_type": "editorialPage",
+      "title": "Editorial Reel",
+      "slug": { "_type": "slug", "current": "reel" },
+      "seoTitle": "Auto-Looping Reel | Second Take",
+      "seoDescription": "Explore curated cinema selections in the interactive Second Take auto-looping reel.",
+      "sections": [
+        {
+          "_key": "reel-hero",
+          "_type": "heroBlock",
+          "eyebrow": "EDITOR'S PICK",
+          "ctaLabel": "Read reviews",
+          "featuredMovie": { "_type": "reference", "_ref": "movie-the-quiet-harbor" }
+        },
+        {
+          "_key": "reel-discover",
+          "_type": "filmCollectionBlock",
+          "heading": "Discover films",
+          "subtitle": "Auto-looping reel · Hover to pause",
+          "layout": "reel",
+          "itemsPerPage": 18,
+          "showFilters": true,
+          "showPagination": false
+        }
+      ]
+    }
+  ]
+}
