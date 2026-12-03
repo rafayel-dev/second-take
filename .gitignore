@@ -1,0 +1,43 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Misc
+.DS_Store
+*.pem
+*.log
+
+# Local env files & secrets
+.env
+.env*.local
+
+# Sanity
+.sanity
+
+# Testing
+/playwright-report/
+/test-results/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Editor, local design notes, and AI tooling directories
+.vscode/
+.idea/
+.gemini/
+.agents/
+.claude/
+.cursor/
+.windsurf/
+.codex/
+.aider*
+figma/
