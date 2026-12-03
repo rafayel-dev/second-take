@@ -1,0 +1,258 @@
+# Second Take
+
+An independent film review publication and cinema discovery platform built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, and **Sanity CMS**.
+
+---
+
+## 1. Project Overview
+
+**Second Take** reproduces an editorial print-inspired film publication designed around warm off-white surfaces (`#F7F4ED`), muted terracotta accents (`#A33C32`), hairline rules (`#C9BEB0`), and high-contrast editorial typography (`Instrument Serif` and `Geist`).
+
+All editorial content—movies, genres, authors, scored and unrated reviews, sub-ratings (`Story`, `Performances`, `Visuals`), spoilers, and page layouts—is modeled in **Sanity CMS** and queried via **GROQ**.
+
+---
+
+## 2. Technology Stack
+
+- **Framework:** Next.js 16 (App Router, Server Components, ISR & tag revalidation)
+- **Language:** TypeScript (strict mode + `noUncheckedIndexedAccess`)
+- **UI & Styling:** React 19, Tailwind CSS v4, CSS custom properties
+- **CMS:** Sanity v6 (`next-sanity`, `@sanity/client`, `@sanity/image-url`, embedded Sanity Studio at `/studio`)
+- **Query Engine:** Sanity GROQ (plus `groq-js` for local seed-dataset evaluation when Sanity credentials are unset)
+- **Icons:** Lucide React + custom precision half-star SVG rating component
+- **Testing & QA:** Playwright E2E tests, TypeScript (`tsc --noEmit`), ESLint, Lighthouse
+
+---
+
+## 3. Features
+
+- **Editorial Hero ("Editor's Pick"):** Featured film spotlight with responsive desktop two-column and mobile stacked ordering, rating summary, and direct review link.
+- **Multi-Layout Film Discovery:**
+  - **Grid Layout (`/`)**: 45-degree chamfered two-piece ticket-stub film cards, active terracotta card highlighting, `6` films per page, result count (`Showing 1–6 of 18 films`), and pagination.
+  - **Editorial List Layout (`/films`)**: Clean horizontal directory rows with 3:2 thumbnails, metadata, and star/unrated indicators.
+  - **Auto-Looping Reel (`/reel`)**: Interactive carousel (`Auto-looping reel · Hover to pause` on desktop, `Auto-looping reel · Use arrows to step` on mobile) with keyboard/arrow controls, position indicators, and `prefers-reduced-motion` support.
+- **Real Filtering, Sorting & Pagination:** URL-synchronized (`?genre=&year=&sort=&page=`) filtering by Genre and Release Year, sorting (`Highest rated`, `Newest first`, `Oldest first`, `Title (A–Z)`, `Editor's order`), automatic page reset on filter change, and strict unrated-last handling under rating sorts.
+- **Interactive Card Actions:**
+  - `View note`: Opens an accessible editorial note dialog (`Escape` and focus restoration).
+  - `Read review`: Navigates directly to the review section on the film detail page.
+  - `⋮` Overflow menu: Highlight/unhighlight card, view editorial note, open review/film page, or copy share URL.
+- **Film & Review Pages:**
+  - `/films/[slug]`: Film hero, metadata, aggregate review score, critic headline, `Story` / `Performances` / `Visuals` half-star sub-ratings, and interactive `Show spoilers` / `Hide spoilers` commentary toggle.
+  - `/reviews/[slug]`: Standalone critic dispatch with author biography, score breakdown, and spoiler discussion.
+- **Sanity Studio & On-Demand Revalidation:** Embedded Studio at `/studio` and authenticated `POST /api/revalidate` webhook handler for instant cache invalidation.
+- **SEO & Accessibility:** Dynamic `generateMetadata`, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, JSON-LD (`WebSite` and `Movie` schemas), semantic landmarks, keyboard navigation, and WCAG 2.2 AA color contrast.
+
+---
+
+## 4. Project Structure
+
+```text
+├── public/
+│   └── images/films/            # 6 Figma film stills + 11 sample stills
+├── sanity/
+│   ├── env.ts                   # Sanity environment resolution
+│   ├── seed/
+│   │   └── dataset.json         # 18 films, 13 reviews, 5 genres, 4 authors, 3 pages
+│   └── schemas/
+│       ├── author.ts
+│       ├── editorialPage.ts
+│       ├── genre.ts
+│       ├── movie.ts
+│       ├── review.ts
+│       ├── index.ts
+│       └── blocks/              # Reusable CMS page builder blocks
+│           ├── editorialTextBlock.ts
+│           ├── featuredFilmsBlock.ts
+│           ├── filmCollectionBlock.ts
+│           ├── heroBlock.ts
+│           └── latestReviewsBlock.ts
+├── scripts/
+│   ├── export-ndjson.ts         # Generates NDJSON bundle for Sanity CLI import
+│   └── seed-sanity.ts           # Uploads images and seeds documents to Sanity
+├── src/
+│   ├── app/
+│   │   ├── api/revalidate/      # Sanity webhook revalidation endpoint
+│   │   ├── films/
+│   │   │   ├── page.tsx         # Films index (Editorial List layout)
+│   │   │   └── [slug]/page.tsx  # Film detail & reviews page
+│   │   ├── reel/page.tsx        # Auto-looping editorial reel page
+│   │   ├── reviews/[slug]/      # Standalone review article page
+│   │   ├── studio/[[...tool]]/  # Embedded Sanity Studio
+│   │   ├── error.tsx
+│   │   ├── globals.css          # Centralized design tokens & ticket-stub CSS
+│   │   ├── layout.tsx           # Font loading (Instrument Serif, Geist) & metadata
+│   │   ├── not-found.tsx
+│   │   ├── page.tsx             # Homepage (Editorial Grid layout)
+│   │   ├── robots.ts
+│   │   └── sitemap.ts
+│   ├── components/
+│   │   ├── cms/                 # Dynamic Sanity block renderer
+│   │   ├── films/               # Card, Grid, List, Reel, Filters, Pagination, Stars, Modal
+│   │   ├── home/                # FeaturedFilm, DiscoverFilms
+│   │   ├── layout/              # Header
+│   │   └── reviews/             # ReviewSection, PortableBody, SpoilerToggle
+│   └── lib/sanity/
+│       ├── client.ts
+│       ├── fetchers.ts
+│       ├── image.ts
+│       ├── localDataset.ts      # groq-js local dataset evaluator
+│       ├── queries.ts
+│       ├── ratings.ts
+│       ├── searchParams.ts
+│       └── types.ts
+├── tests/
+│   └── e2e.spec.ts              # Playwright E2E and responsive tests
+├── sanity.config.ts
+└── .env.example
+```
+
+---
+
+## 5. Prerequisites
+
+- **Node.js:** `20.x` or `24.x` (tested on `v24.20.0`)
+- **npm:** `10.x` or `11.x`
+- A free [Sanity.io](https://www.sanity.io/) project (required for live CMS editing and Studio hosting; the frontend also supports running local GROQ queries against `sanity/seed/dataset.json` before Sanity credentials are connected).
+
+---
+
+## 6. Installation Instructions
+
+```bash
+npm install
+```
+
+---
+
+## 7. Environment Variable Setup
+
+Copy `.env.example` to `.env.local`:
+
+```bash
+cp .env.example .env.local
+```
+
+Configure the variables in `.env.local`:
+
+| Variable | Required | Description | How to obtain |
+| :--- | :--- | :--- | :--- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | For live Sanity | Sanity Project ID | Sanity Manage -> Project Overview |
+| `NEXT_PUBLIC_SANITY_DATASET` | For live Sanity | Dataset name (`production`) | Sanity Manage -> Datasets |
+| `SANITY_API_VERSION` | Optional | GROQ API date (`2025-05-01`) | Keep default `2025-05-01` |
+| `SANITY_API_READ_TOKEN` | Optional | Server-side read token | Sanity Manage -> API -> Tokens (Viewer role) |
+| `SANITY_API_WRITE_TOKEN` | For seeding | Write token used ONLY by `npm run seed` | Sanity Manage -> API -> Tokens (Editor role) |
+| `SANITY_REVALIDATE_SECRET` | For webhooks | Shared secret authenticating `POST /api/revalidate` | Generate with `openssl rand -hex 32` |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical base URL (e.g. `https://secondtake.example.com`) | Your production or local URL |
+
+> **Security:** Never expose `SANITY_API_READ_TOKEN`, `SANITY_API_WRITE_TOKEN`, or `SANITY_REVALIDATE_SECRET` with a `NEXT_PUBLIC_` prefix.
+
+---
+
+## 8. Local Development Instructions
+
+Start the Next.js development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000):
+
+- **Home (Grid):** `/`
+- **Films Index (Editorial List):** `/films`
+- **Auto-Looping Reel:** `/reel`
+- **Film Detail & Reviews:** `/films/the-quiet-harbor`
+- **Standalone Review:** `/reviews/where-the-tide-keeps-secrets`
+- **Sanity Studio:** `/studio`
+
+> **Local fallback behavior:** If `NEXT_PUBLIC_SANITY_PROJECT_ID` is empty, `src/lib/sanity/fetchers.ts` executes the exact same GROQ queries locally via `groq-js` against `sanity/seed/dataset.json` so the app runs cleanly out of the box. Once `NEXT_PUBLIC_SANITY_PROJECT_ID` is configured, all queries automatically target Sanity Content Lake.
+
+---
+
+## 9. Sanity Project and Studio Setup
+
+1. Create a project at [sanity.io/manage](https://www.sanity.io/manage) with dataset `production`.
+2. Add your local and production origins (`http://localhost:3000`, `https://your-domain.vercel.app`) under **API -> CORS origins** with **Allow credentials** enabled so embedded `/studio` can authenticate.
+3. Add `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET=production` to `.env.local`.
+4. Navigate to [http://localhost:3000/studio](http://localhost:3000/studio) to sign in and manage **Movies**, **Reviews**, **Authors**, **Genres**, and **Editorial Pages**.
+
+---
+
+## 10. Sample Content Setup
+
+### Option A: Automated Node Seeding (Recommended)
+
+With `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, and `SANITY_API_WRITE_TOKEN` set in `.env.local`:
+
+```bash
+npm run seed
+```
+
+This idempotently uploads all local film stills from `public/images/films/` to Sanity's image asset pipeline and writes all **18 films** (13 rated, 5 unrated), **13 reviews**, **5 genres**, **4 authors**, and **3 editorial pages** (`home`, `films`, `reel`).
+
+### Option B: NDJSON Export
+
+```bash
+npm run seed:export
+npx sanity dataset import sanity/seed/second-take-sample.ndjson production --replace
+```
+
+---
+
+## 11. CMS Webhook and Revalidation Setup
+
+Second Take exposes `POST /api/revalidate` (`src/app/api/revalidate/route.ts`) using Next.js cache tags (`movies`, `reviews`, `genres`, `editorialPages`, `movie:<slug>`, `review:<slug>`).
+
+1. In Sanity Manage, open **API -> Webhooks -> Create webhook**.
+2. Set **URL** to `https://<your-domain>/api/revalidate`.
+3. Set **Trigger on** to `Create`, `Update`, and `Delete`.
+4. Set **Filter** to `_type in ["movie", "review", "genre", "author", "editorialPage"]`.
+5. Set **Projection** to `{ _id, _type, "slug": slug.current }`.
+6. Add an HTTP header:
+   - **Name:** `x-sanity-webhook-secret`
+   - **Value:** matching `SANITY_REVALIDATE_SECRET` in your environment.
+7. Test locally by starting the production server (`npm run build && npm run start`) and posting:
+
+```bash
+curl -X POST http://localhost:3000/api/revalidate \
+  -H "Content-Type: application/json" \
+  -H "x-sanity-webhook-secret: YOUR_SECRET" \
+  -d '{"_type":"movie","slug":"the-quiet-harbor"}'
+```
+
+---
+
+## 12. Production Build Instructions
+
+Run TypeScript type checking, ESLint, and Next.js production build:
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npm run start
+```
+
+Run end-to-end Playwright verification (with production server):
+
+```bash
+npm run test:e2e
+```
+
+---
+
+## 13. Deployment Instructions (Vercel)
+
+1. Push the repository to GitHub/GitLab/Bitbucket.
+2. Import the repository into [Vercel](https://vercel.com/).
+3. Configure all environment variables from `.env.example` in Vercel Project Settings.
+4. Deploy.
+5. Add your Vercel deployment URL to Sanity **API -> CORS origins** and update your Sanity Webhook URL to `https://<your-vercel-domain>/api/revalidate`.
+
+---
+
+## 14. Known Limitations
+
+- **Local dataset mode without `.env.local`:** When `NEXT_PUBLIC_SANITY_PROJECT_ID` is unset, [fetchers.ts](src/lib/sanity/fetchers.ts) evaluates the project's GROQ queries locally via `groq-js` against `sanity/seed/dataset.json`. Once `.env.local` is configured and `npm run seed` is executed, all reads and images (`cdn.sanity.io`) are served directly from Sanity Content Lake.
+- **Sample stills & missing-asset state:** Films 1–17 include 3:2 editorial stills stored in `public/images/films/`, while Film 18 (`After the Regatta`) intentionally omits a poster to exercise the graceful missing-still fallback state without layout shift.
+- **Sanity Studio OAuth:** Embedded Studio (`/studio`) authenticates via Sanity OAuth (`Google` or `GitHub` recommended). Make sure `http://localhost:3000` and your deployed URL are added under Sanity **API → CORS origins** with **Allow credentials** enabled.

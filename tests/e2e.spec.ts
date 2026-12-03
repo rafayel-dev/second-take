@@ -1,0 +1,185 @@
+import { expect, test } from "@playwright/test";
+
+const VIEWPORTS = [
+  { name: "mobile-375", width: 375, height: 812 },
+  { name: "mobile-390", width: 390, height: 844 },
+  { name: "tablet-768", width: 768, height: 1024 },
+  { name: "laptop-1024", width: 1024, height: 768 },
+  { name: "desktop-1440", width: 1440, height: 900 },
+];
+
+test.describe("Second Take E2E Verification", () => {
+  test("homepage renders Editor's Pick, 6-card grid, pagination, and zero console errors", async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+
+    await page.goto("/");
+
+    await expect(page.getByRole("link", { name: "Second Take" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Films" })).toBeVisible();
+    await expect(page.getByText("EDITOR'S PICK")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "The Quiet Harbor" })
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        "Returning home to a fading coastal town, a lighthouse keeper finds letters lost at sea."
+      )
+    ).toBeVisible();
+
+    await expect(page.getByText("Showing 1–6 of 18 films")).toBeVisible();
+    await expect(page.locator("article[data-selected]")).toHaveCount(6);
+    await expect(page.locator('article[data-selected="true"]')).toHaveCount(1);
+
+    // Scroll each image into view (respecting lazy loading) and verify it loads cleanly
+    const imageCount = await page.locator("img").count();
+    expect(imageCount).toBeGreaterThan(0);
+    for (let i = 0; i < imageCount; i++) {
+      const img = page.locator("img").nth(i);
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(
+          async () =>
+            img.evaluate((el) => {
+              const image = el as HTMLImageElement;
+              return image.complete && image.naturalWidth > 0;
+            }),
+          { timeout: 10000 }
+        )
+        .toBeTruthy();
+    }
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("filters, sorting, unrated ordering, and pagination work accurately", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    // Pagination to page 2 and page 3
+    await page.getByRole("button", { name: "Page 2" }).click();
+    await expect(page).toHaveURL(/\?page=2/);
+    await expect(page.getByText("Showing 7–12 of 18 films")).toBeVisible();
+
+    await page.getByRole("button", { name: "Page 3" }).click();
+    await expect(page).toHaveURL(/\?page=3/);
+    await expect(page.getByText("Showing 13–18 of 18 films")).toBeVisible();
+    await expect(page.getByText("Unrated").first()).toBeVisible();
+    // Missing still fallback renders on After the Regatta
+    await expect(page.getByText("Archival still unavailable")).toBeVisible();
+
+    // Filter by genre resets page to 1
+    await page.locator("#filter-genre").selectOption("comedy");
+    await expect(page).toHaveURL(/\?genre=comedy/);
+    await expect(page).not.toHaveURL(/page=3/);
+    await expect(page.getByText("One Stop Away")).toBeVisible();
+    await expect(page.getByText("Table for Two")).toBeVisible();
+
+    // Filter by release year
+    await page.locator("#filter-year").selectOption("2025");
+    await expect(page).toHaveURL(/year=2025/);
+    await expect(page.getByText("Showing 1–1 of 1 film")).toBeVisible();
+
+    // Reset via All genres + All years and switch sort to Editor's order
+    await page.locator("#filter-genre").selectOption("all");
+    await page.locator("#filter-year").selectOption("all");
+    await page.locator("#filter-sort").selectOption("featured");
+    await expect(page).toHaveURL(/sort=featured/);
+    await expect(page.getByText("When Morning Comes")).toBeVisible();
+  });
+
+  test("card interactions: View note modal, overflow menu, and card highlight", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    // View note opens editorial note modal and closes on Escape
+    await page.getByRole("button", { name: "View note" }).first().click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText("Editorial Note")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+
+    // Overflow menu toggles selected terracotta card highlight
+    await page
+      .getByRole("button", { name: "More actions for One Stop Away" })
+      .click();
+    await page.getByRole("menuitem", { name: "Highlight card" }).click();
+    await expect(
+      page
+        .locator('article[data-selected="true"]')
+        .getByRole("heading", { name: "One Stop Away" })
+    ).toBeVisible();
+  });
+
+  test("film detail, spoiler toggle, review permalink, list view, reel, and 404", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    // Read reviews button navigates to film detail #reviews
+    await page.getByRole("link", { name: "Read reviews" }).click();
+    await expect(page).toHaveURL(/\/films\/the-quiet-harbor#reviews/);
+    await expect(page.getByText("Clara Bennett")).toBeVisible();
+    await expect(page.getByText("Where the tide keeps secrets")).toBeVisible();
+
+    // Show spoilers toggle
+    const spoilerBtn = page.getByRole("button", { name: "Show spoilers" });
+    await spoilerBtn.click();
+    await expect(page.getByText("Spoiler Discussion")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Hide spoilers" })
+    ).toBeVisible();
+
+    // Standalone review page
+    await page
+      .getByRole("link", { name: "Where the tide keeps secrets" })
+      .click();
+    await expect(page).toHaveURL(/\/reviews\/where-the-tide-keeps-secrets/);
+    await expect(page.getByText("About the Critic")).toBeVisible();
+
+    // Navigate to /films editorial list layout
+    await page.getByRole("link", { name: "Films", exact: true }).click();
+    await expect(page).toHaveURL(/\/films$/);
+    await expect(page.getByRole("list", { name: "Films directory" })).toBeVisible();
+
+    // Navigate to /reel auto-looping reel
+    await page.goto("/reel");
+    await expect(
+      page.getByRole("region", { name: "Discover films reel" })
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Next film in reel" }).first().click();
+
+    // 404 route handling
+    const notFoundResp = await page.goto("/films/missing-film-slug-test");
+    expect(notFoundResp?.status()).toBe(404);
+    await expect(
+      page.getByText("This reel is missing from the archive")
+    ).toBeVisible();
+  });
+
+  test("responsive viewports have zero horizontal overflow", async ({ page }) => {
+    for (const vp of VIEWPORTS) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      for (const route of ["/", "/films", "/films/the-quiet-harbor", "/reel"]) {
+        await page.goto(route);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth
+        );
+        expect(
+          overflow,
+          `Horizontal overflow on ${route} at ${vp.name}`
+        ).toBeFalsy();
+      }
+    }
+  });
+});
