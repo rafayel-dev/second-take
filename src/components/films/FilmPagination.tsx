@@ -28,7 +28,7 @@ export function FilmPagination({
 
   return (
     <div className="mt-8 border-t border-rule pt-6">
-      <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <p className="text-[13px] text-ink-secondary">
           Showing {startItem}–{endItem} of {totalCount}{" "}
           {totalCount === 1 ? "film" : "films"}
@@ -37,15 +37,15 @@ export function FilmPagination({
         {totalPages > 1 && (
           <nav
             aria-label="Film catalog pagination"
-            className="flex items-center gap-2"
+            className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start"
           >
             <Button
               variant="outline"
-              size="sm"
+              size="square-sm"
               disabled={page <= 1}
               onClick={() => onPageChange(page - 1)}
               aria-label="Previous page"
-              className="gap-1.5"
+              className="gap-1.5 sm:w-auto sm:px-3.5"
             >
               <ArrowLeft
                 className="h-3.5 w-3.5 sm:-translate-y-1"
@@ -74,11 +74,11 @@ export function FilmPagination({
 
             <Button
               variant="outline"
-              size="sm"
+              size="square-sm"
               disabled={page >= totalPages}
               onClick={() => onPageChange(page + 1)}
               aria-label="Next page"
-              className="gap-1.5"
+              className="gap-1.5 sm:w-auto sm:px-3.5"
             >
               <span className="hidden sm:inline">Next</span>
               <ArrowRight

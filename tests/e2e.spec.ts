@@ -112,13 +112,38 @@ test.describe("Second Take E2E Verification", () => {
   }) => {
     await page.goto("/");
 
-    // View note opens editorial note modal and closes on Escape
-    await page.getByRole("button", { name: "View note" }).first().click();
+    // View note opens editorial note modal without shifting layout or jumping scrollY on first click
+    const fourthViewNote = page.getByRole("button", { name: "View note" }).nth(3);
+    const initialBtnBox = await fourthViewNote.boundingBox();
+    expect(initialBtnBox).not.toBeNull();
+    const targetScrollY = Math.max(0, Math.round((initialBtnBox?.y ?? 700) - 500));
+    await page.evaluate(
+      (y) => window.scrollTo({ top: y, behavior: "instant" }),
+      targetScrollY
+    );
+    const scrollYBefore = await page.evaluate(() => window.scrollY);
+    const headingXBefore = await page
+      .locator("h1")
+      .evaluate((el) => el.getBoundingClientRect().x);
+    const btnBox = await fourthViewNote.boundingBox();
+    expect(btnBox).not.toBeNull();
+    await page.mouse.click(
+      (btnBox?.x ?? 0) + (btnBox?.width ?? 0) / 2,
+      (btnBox?.y ?? 0) + (btnBox?.height ?? 0) / 2
+    );
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText("Editorial Note")).toBeVisible();
+    const scrollYDuring = await page.evaluate(() => window.scrollY);
+    const headingXAfter = await page
+      .locator("h1")
+      .evaluate((el) => el.getBoundingClientRect().x);
+    expect(scrollYDuring).toBe(scrollYBefore);
+    expect(Math.abs(headingXAfter - headingXBefore)).toBeLessThanOrEqual(0.5);
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
+    const scrollYAfterClose = await page.evaluate(() => window.scrollY);
+    expect(scrollYAfterClose).toBe(scrollYBefore);
 
     // Overflow menu has public actions only (highlight is strictly CMS-driven)
     await page
@@ -171,20 +196,37 @@ test.describe("Second Take E2E Verification", () => {
     await expect(page).toHaveURL(/\/films$/);
     await expect(page.getByRole("list", { name: "Films directory" })).toBeVisible();
 
-    // Navigate to /reel auto-looping reel and verify smooth track step
+    // Navigate to /reel auto-looping reel and verify smooth track step & responsive arrows
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/reel");
     await expect(
       page.getByRole("region", { name: "Discover films reel" })
     ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Next film in reel" })
+    ).toHaveCount(1);
+    const allNextReelButtons = page.locator(
+      'button[aria-label="Next film in reel"]'
+    );
+    await expect(allNextReelButtons.first()).toBeVisible();
+    await expect(allNextReelButtons.last()).toBeHidden();
     const reelTrack = page.locator(
       '[aria-label="Discover films reel"] [style*="translate3d"]'
     );
     await expect(reelTrack).toHaveCSS("transform", /matrix\(1, 0, 0, 1, 0, 0\)|none/);
-    await page.getByRole("button", { name: "Next film in reel" }).first().click();
+    await allNextReelButtons.first().click();
     await expect(reelTrack).not.toHaveCSS(
       "transform",
       /matrix\(1, 0, 0, 1, 0, 0\)/
     );
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(
+      page.getByRole("button", { name: "Next film in reel" })
+    ).toHaveCount(1);
+    await expect(allNextReelButtons.first()).toBeHidden();
+    await expect(allNextReelButtons.last()).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 800 });
 
     // 404 route handling
     const notFoundResp = await page.goto("/films/missing-film-slug-test");

@@ -11,18 +11,18 @@ import type {
 } from "@/lib/sanity/types";
 import { FilmFilters } from "../films/FilmFilters";
 import { FilmGrid } from "../films/FilmGrid";
+import { FilmNoteModal } from "../films/FilmNoteModal";
 import { FilmPagination } from "../films/FilmPagination";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
 
-const FilmList = dynamic(() =>
-  import("../films/FilmList").then((mod) => mod.FilmList)
+const FilmList = dynamic(
+  () => import("../films/FilmList").then((mod) => mod.FilmList),
+  { loading: () => null }
 );
-const FilmReel = dynamic(() =>
-  import("../films/FilmReel").then((mod) => mod.FilmReel)
-);
-const FilmNoteModal = dynamic(() =>
-  import("../films/FilmNoteModal").then((mod) => mod.FilmNoteModal)
+const FilmReel = dynamic(
+  () => import("../films/FilmReel").then((mod) => mod.FilmReel),
+  { loading: () => null }
 );
 
 interface DiscoverFilmsProps {

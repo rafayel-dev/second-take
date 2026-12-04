@@ -16,28 +16,46 @@ interface FilmNoteModalProps {
 
 export function FilmNoteModal({ film, onClose }: FilmNoteModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  const isOpen = Boolean(film);
 
   useEffect(() => {
-    if (!film) return;
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
 
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    closeButtonRef.current?.focus();
+    closeButtonRef.current?.focus({ preventScroll: true });
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onClose();
+        onCloseRef.current();
       }
     };
 
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+
     document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      const computedPaddingRight = Number.parseFloat(
+        window.getComputedStyle(document.body).paddingRight || "0"
+      );
+      document.body.style.paddingRight = `${computedPaddingRight + scrollbarWidth}px`;
+    }
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-      previouslyFocused?.focus?.();
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+      previouslyFocused?.focus?.({ preventScroll: true });
     };
-  }, [film, onClose]);
+  }, [isOpen]);
 
   if (!film) {
     return null;

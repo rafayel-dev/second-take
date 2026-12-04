@@ -30,14 +30,7 @@
 *.tsbuildinfo
 next-env.d.ts
 
-# Editor, local design notes, and AI tooling directories
+# Editor and OS files
 .vscode/
 .idea/
-.gemini/
-.agents/
-.claude/
-.cursor/
-.windsurf/
-.codex/
-.aider*
-figma/
+Thumbs.db

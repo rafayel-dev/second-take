@@ -35,8 +35,14 @@ export function buttonStyles({
   fullWidth = false,
   className = "",
 }: ButtonStyleOptions = {}): string {
+  const hasDisplayClass =
+    /(?:^|\s)(?:hidden|block|inline-block|flex|inline-flex|grid)(?:\s|$)/.test(
+      className
+    );
+
   return [
-    "focus-ring inline-flex cursor-pointer items-center justify-center gap-2 rounded-[4px] font-medium transition-colors",
+    "focus-ring cursor-pointer items-center justify-center gap-2 rounded-[4px] font-medium transition-colors",
+    hasDisplayClass ? "" : "inline-flex",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     fullWidth ? "w-full md:w-auto" : "",
