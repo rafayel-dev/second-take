@@ -5,15 +5,13 @@ import { TicketFilmCard } from "./TicketFilmCard";
 
 interface FilmGridProps {
   films: FilmItem[];
-  selectedFilmId: string | null;
-  onSelectFilm: (filmId: string) => void;
+  highlightedFilmId?: string | null;
   onOpenNote: (film: FilmItem) => void;
 }
 
 export function FilmGrid({
   films,
-  selectedFilmId,
-  onSelectFilm,
+  highlightedFilmId = null,
   onOpenNote,
 }: FilmGridProps) {
   return (
@@ -22,8 +20,9 @@ export function FilmGrid({
         <TicketFilmCard
           key={film._id}
           film={film}
-          isSelected={film._id === selectedFilmId}
-          onSelect={onSelectFilm}
+          isHighlighted={
+            highlightedFilmId ? film._id === highlightedFilmId : Boolean(film.editorPick)
+          }
           onOpenNote={onOpenNote}
           sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(50vw - 36px), 320px"
         />

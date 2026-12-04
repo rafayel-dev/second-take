@@ -34,8 +34,13 @@ test.describe("Second Take E2E Verification", () => {
     ).toBeVisible();
 
     await expect(page.getByText("Showing 1–6 of 18 films")).toBeVisible();
-    await expect(page.locator("article[data-selected]")).toHaveCount(6);
-    await expect(page.locator('article[data-selected="true"]')).toHaveCount(1);
+    await expect(page.locator("article[data-highlighted]")).toHaveCount(6);
+    await expect(page.locator('article[data-highlighted="true"]')).toHaveCount(1);
+    await expect(
+      page
+        .locator('article[data-highlighted="true"]')
+        .getByRole("heading", { name: "The Quiet Harbor" })
+    ).toBeVisible();
 
     // Scroll each image into view (respecting lazy loading) and verify it loads cleanly
     const imageCount = await page.locator("img").count();
@@ -68,6 +73,7 @@ test.describe("Second Take E2E Verification", () => {
     await page.getByRole("button", { name: "Page 2" }).click();
     await expect(page).toHaveURL(/\?page=2/);
     await expect(page.getByText("Showing 7–12 of 18 films")).toBeVisible();
+    await expect(page.locator('article[data-highlighted="true"]')).toHaveCount(0);
 
     await page.getByRole("button", { name: "Page 3" }).click();
     await expect(page).toHaveURL(/\?page=3/);
@@ -76,27 +82,32 @@ test.describe("Second Take E2E Verification", () => {
     // Missing still fallback renders on After the Regatta
     await expect(page.getByText("Archival still unavailable")).toBeVisible();
 
-    // Filter by genre resets page to 1
-    await page.locator("#filter-genre").selectOption("comedy");
+    // Filter by genre via custom editorial Select resets page to 1
+    await page.locator("#filter-genre").click();
+    await page.getByRole("option", { name: "Comedy" }).click();
     await expect(page).toHaveURL(/\?genre=comedy/);
     await expect(page).not.toHaveURL(/page=3/);
     await expect(page.getByText("One Stop Away")).toBeVisible();
     await expect(page.getByText("Table for Two")).toBeVisible();
 
-    // Filter by release year
-    await page.locator("#filter-year").selectOption("2025");
+    // Filter by release year via custom editorial Select
+    await page.locator("#filter-year").click();
+    await page.getByRole("option", { name: "2025" }).click();
     await expect(page).toHaveURL(/year=2025/);
     await expect(page.getByText("Showing 1–1 of 1 film")).toBeVisible();
 
-    // Reset via All genres + All years and switch sort to Editor's order
-    await page.locator("#filter-genre").selectOption("all");
-    await page.locator("#filter-year").selectOption("all");
-    await page.locator("#filter-sort").selectOption("featured");
+    // Reset via All genres + All years and switch sort via keyboard ArrowDown + Enter
+    await page.locator("#filter-genre").click();
+    await page.getByRole("option", { name: "All genres" }).click();
+    await page.locator("#filter-year").click();
+    await page.getByRole("option", { name: "All years" }).click();
+    await page.locator("#filter-sort").click();
+    await page.getByRole("option", { name: "Editor's order" }).click();
     await expect(page).toHaveURL(/sort=featured/);
     await expect(page.getByText("When Morning Comes")).toBeVisible();
   });
 
-  test("card interactions: View note modal, overflow menu, and card highlight", async ({
+  test("card interactions: View note modal and public overflow menu", async ({
     page,
   }) => {
     await page.goto("/");
@@ -109,16 +120,24 @@ test.describe("Second Take E2E Verification", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
 
-    // Overflow menu toggles selected terracotta card highlight
+    // Overflow menu has public actions only (highlight is strictly CMS-driven)
     await page
       .getByRole("button", { name: "More actions for One Stop Away" })
       .click();
-    await page.getByRole("menuitem", { name: "Highlight card" }).click();
     await expect(
-      page
-        .locator('article[data-selected="true"]')
-        .getByRole("heading", { name: "One Stop Away" })
+      page.getByRole("menuitem", { name: "Highlight card" })
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("menuitem", { name: "View editorial note" })
     ).toBeVisible();
+    await expect(
+      page.getByRole("menuitem", { name: "Read review" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("menuitem", { name: "Copy link" })
+    ).toBeVisible();
+    await page.getByRole("menuitem", { name: "View editorial note" }).click();
+    await expect(dialog).toBeVisible();
   });
 
   test("film detail, spoiler toggle, review permalink, list view, reel, and 404", async ({
@@ -152,12 +171,20 @@ test.describe("Second Take E2E Verification", () => {
     await expect(page).toHaveURL(/\/films$/);
     await expect(page.getByRole("list", { name: "Films directory" })).toBeVisible();
 
-    // Navigate to /reel auto-looping reel
+    // Navigate to /reel auto-looping reel and verify smooth track step
     await page.goto("/reel");
     await expect(
       page.getByRole("region", { name: "Discover films reel" })
     ).toBeVisible();
+    const reelTrack = page.locator(
+      '[aria-label="Discover films reel"] [style*="translate3d"]'
+    );
+    await expect(reelTrack).toHaveCSS("transform", /matrix\(1, 0, 0, 1, 0, 0\)|none/);
     await page.getByRole("button", { name: "Next film in reel" }).first().click();
+    await expect(reelTrack).not.toHaveCSS(
+      "transform",
+      /matrix\(1, 0, 0, 1, 0, 0\)/
+    );
 
     // 404 route handling
     const notFoundResp = await page.goto("/films/missing-film-slug-test");

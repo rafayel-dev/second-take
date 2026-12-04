@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
 import type { FilmSortOption, Genre } from "@/lib/sanity/types";
+import { Select } from "../ui/Select";
 
 interface FilmFiltersProps {
   heading?: string;
@@ -39,6 +39,16 @@ export function FilmFilters({
   onSortChange,
   isPending = false,
 }: FilmFiltersProps) {
+  const genreOptions = [
+    { value: "all", label: "All genres" },
+    ...genres.map((genre) => ({ value: genre.slug, label: genre.name })),
+  ];
+
+  const yearOptions = [
+    { value: "all", label: "All years" },
+    ...years.map((year) => ({ value: String(year), label: String(year) })),
+  ];
+
   return (
     <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-6">
       <div>
@@ -58,91 +68,32 @@ export function FilmFilters({
           isPending ? "opacity-75 transition-opacity" : ""
         }`}
       >
-        <div className="flex flex-col md:w-[160px]">
-          <label
-            htmlFor="filter-genre"
-            className="mb-1.5 text-[12px] font-normal text-ink-secondary"
-          >
-            Genre
-          </label>
-          <div className="relative">
-            <select
-              id="filter-genre"
-              name="genre"
-              value={selectedGenre}
-              onChange={(e) => onGenreChange(e.target.value)}
-              className="focus-ring h-[42px] w-full cursor-pointer appearance-none rounded-[4px] border border-rule bg-surface pl-3.5 pr-9 text-[14px] text-ink transition-colors hover:border-ink-secondary"
-            >
-              <option value="all">All genres</option>
-              {genres.map((genre) => (
-                <option key={genre._id} value={genre.slug}>
-                  {genre.name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
+        <Select
+          id="filter-genre"
+          label="Genre"
+          value={selectedGenre}
+          options={genreOptions}
+          onChange={onGenreChange}
+          className="md:w-[160px]"
+        />
 
-        <div className="flex flex-col md:w-[178px]">
-          <label
-            htmlFor="filter-year"
-            className="mb-1.5 text-[12px] font-normal text-ink-secondary"
-          >
-            Release year
-          </label>
-          <div className="relative">
-            <select
-              id="filter-year"
-              name="year"
-              value={selectedYear}
-              onChange={(e) => onYearChange(e.target.value)}
-              className="focus-ring h-[42px] w-full cursor-pointer appearance-none rounded-[4px] border border-rule bg-surface pl-3.5 pr-9 text-[14px] text-ink transition-colors hover:border-ink-secondary"
-            >
-              <option value="all">All years</option>
-              {years.map((year) => (
-                <option key={year} value={String(year)}>
-                  {year}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
+        <Select
+          id="filter-year"
+          label="Release year"
+          value={selectedYear}
+          options={yearOptions}
+          onChange={onYearChange}
+          className="md:w-[178px]"
+        />
 
-        <div className="col-span-2 flex flex-col md:col-span-1 md:w-[184px]">
-          <label
-            htmlFor="filter-sort"
-            className="mb-1.5 text-[12px] font-normal text-ink-secondary"
-          >
-            Sort
-          </label>
-          <div className="relative">
-            <select
-              id="filter-sort"
-              name="sort"
-              value={selectedSort}
-              onChange={(e) => onSortChange(e.target.value as FilmSortOption)}
-              className="focus-ring h-[42px] w-full cursor-pointer appearance-none rounded-[4px] border border-rule bg-surface pl-3.5 pr-9 text-[14px] text-ink transition-colors hover:border-ink-secondary"
-            >
-              {SORT_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
+        <Select
+          id="filter-sort"
+          label="Sort"
+          value={selectedSort}
+          options={SORT_OPTIONS}
+          onChange={(value) => onSortChange(value as FilmSortOption)}
+          className="col-span-2 md:col-span-1 md:w-[184px]"
+        />
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReviewItem } from "@/lib/sanity/types";
 import { RatingStars } from "../films/RatingStars";
+import { Container } from "../ui/Container";
 import { PortableBody } from "./PortableBody";
 import { SpoilerToggle } from "./SpoilerToggle";
 
@@ -26,10 +27,11 @@ export function ReviewSection({
         }`;
 
   return (
-    <section
+    <Container
+      as="section"
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="mx-auto max-w-[1152px] px-6 pb-16 pt-2 md:pb-24"
+      className="pb-16 pt-2 md:pb-24"
     >
       <div className="rounded-[4px] border border-rule bg-surface p-6 md:p-9">
         <h2
@@ -151,6 +153,6 @@ export function ReviewSection({
           </div>
         )}
       </div>
-    </section>
+    </Container>
   );
 }

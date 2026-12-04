@@ -11,11 +11,13 @@ import type {
   EditorialPageData,
   FilmQueryParams,
   FilmSortOption,
+  HeroBlockData,
 } from "@/lib/sanity/types";
 import { RatingStars } from "../films/RatingStars";
 import { DiscoverFilms } from "../home/DiscoverFilms";
 import { FeaturedFilm } from "../home/FeaturedFilm";
 import { PortableBody } from "../reviews/PortableBody";
+import { Container } from "../ui/Container";
 
 interface PageRendererProps {
   pageData: EditorialPageData;
@@ -30,10 +32,10 @@ interface PageRendererProps {
 
 function DiscoverSkeleton() {
   return (
-    <div
+    <Container
       aria-busy="true"
       aria-label="Loading films"
-      className="mx-auto max-w-[1152px] px-6 pb-16"
+      className="pb-16"
     >
       <div className="h-9 w-48 rounded bg-surface-muted" />
       <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -44,7 +46,7 @@ function DiscoverSkeleton() {
           />
         ))}
       </div>
-    </div>
+    </Container>
   );
 }
 
@@ -54,6 +56,10 @@ export async function PageRenderer({
   filterState,
 }: PageRendererProps) {
   const editorPickFallback = await getEditorPickMovie();
+  const heroOverrideId =
+    pageData.sections.find(
+      (section): section is HeroBlockData => section._type === "heroBlock"
+    )?.featuredMovie?._id ?? null;
 
   return (
     <>
@@ -108,6 +114,7 @@ export async function PageRenderer({
                   selectedSort={filterState.selectedSort}
                   showFilters={section.showFilters ?? true}
                   showPagination={section.showPagination ?? true}
+                  highlightedFilmId={heroOverrideId}
                 />
               </Suspense>
             );
@@ -117,10 +124,7 @@ export async function PageRenderer({
             const films = (section.films ?? []).map(normalizeMovie);
             if (films.length === 0) return null;
             return (
-              <section
-                key={section._key}
-                className="mx-auto max-w-[1152px] px-6 py-10"
-              >
+              <Container as="section" key={section._key} className="py-10">
                 <h2 className="font-serif text-[30px] text-ink">
                   {section.heading}
                 </h2>
@@ -149,7 +153,7 @@ export async function PageRenderer({
                     </li>
                   ))}
                 </ul>
-              </section>
+              </Container>
             );
           }
 
@@ -157,10 +161,7 @@ export async function PageRenderer({
             const reviews = await getLatestReviews(section.limit || 4);
             if (reviews.length === 0) return null;
             return (
-              <section
-                key={section._key}
-                className="mx-auto max-w-[1152px] px-6 py-10"
-              >
+              <Container as="section" key={section._key} className="py-10">
                 <h2 className="font-serif text-[30px] text-ink">
                   {section.heading}
                 </h2>
@@ -190,16 +191,13 @@ export async function PageRenderer({
                     </article>
                   ))}
                 </div>
-              </section>
+              </Container>
             );
           }
 
           case "editorialTextBlock": {
             return (
-              <section
-                key={section._key}
-                className="mx-auto max-w-[1152px] px-6 py-10"
-              >
+              <Container as="section" key={section._key} className="py-10">
                 <div className="rounded-[4px] border border-rule bg-surface p-6 md:p-8">
                   <h2 className="font-serif text-[28px] text-ink">
                     {section.heading}
@@ -208,7 +206,7 @@ export async function PageRenderer({
                     <PortableBody blocks={section.body} />
                   </div>
                 </div>
-              </section>
+              </Container>
             );
           }
 

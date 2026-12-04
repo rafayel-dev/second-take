@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Film } from "lucide-react";
 import { resolveFilmImage } from "@/lib/sanity/image";
 import type { FilmItem } from "@/lib/sanity/types";
+import { FilmStill } from "./FilmStill";
 import { RatingStars } from "./RatingStars";
 
 interface FilmListItemProps {
@@ -27,20 +26,15 @@ export function FilmListItem({ film }: FilmListItemProps) {
         className="focus-ring group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-surface/60 md:gap-6 md:px-1 md:py-[18px]"
       >
         <div className="flex min-w-0 items-center gap-4 md:gap-5">
-          <div className="relative h-[58px] w-[88px] shrink-0 overflow-hidden bg-surface-muted">
-            {thumb ? (
-              <Image
-                src={thumb.src}
-                alt={thumb.alt}
-                fill
-                sizes="88px"
-                className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center border border-rule text-ink-secondary">
-                <Film className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
-              </div>
-            )}
+          <div className="w-[88px] shrink-0 overflow-hidden bg-surface-muted">
+            <FilmStill
+              image={thumb}
+              aspectClass="h-[58px]"
+              sizes="88px"
+              imageClassName="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+              fallbackClassName="border border-rule text-ink-secondary"
+              compact
+            />
           </div>
 
           <div className="min-w-0">

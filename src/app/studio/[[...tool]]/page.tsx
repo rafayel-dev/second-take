@@ -1,6 +1,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
+import { buttonStyles } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { isSanityConfigured } from "../../../../sanity/env";
 
 const StudioClient = dynamic(() =>
@@ -12,9 +14,11 @@ export default function StudioPage() {
     return (
       <>
         <Header />
-        <main
+        <Container
+          as="main"
           id="main-content"
-          className="mx-auto flex min-h-[calc(100vh-72px)] max-w-[720px] flex-col justify-center px-6 py-16"
+          size="compact"
+          className="flex min-h-[calc(100vh-72px)] flex-col justify-center py-16"
         >
           <div className="rounded-[4px] border border-rule bg-surface p-8 md:p-10">
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">
@@ -69,13 +73,13 @@ export default function StudioPage() {
             <div className="mt-7">
               <Link
                 href="/"
-                className="focus-ring inline-flex h-11 items-center justify-center rounded-[4px] bg-accent px-6 text-[14px] font-medium text-surface transition-colors hover:bg-accent-hover"
+                className={buttonStyles({ variant: "primary", size: "lg" })}
               >
                 Return to Second Take
               </Link>
             </div>
           </div>
-        </main>
+        </Container>
       </>
     );
   }

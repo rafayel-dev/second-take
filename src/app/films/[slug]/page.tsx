@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Film } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { FilmStill } from "@/components/films/FilmStill";
 import { Header } from "@/components/layout/Header";
 import { ReviewSection } from "@/components/reviews/ReviewSection";
+import { buttonStyles } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { getAllMovieSlugs, getMovieBySlug } from "@/lib/sanity/fetchers";
 import { resolveFilmImage } from "@/lib/sanity/image";
 import { siteUrl } from "@/lib/siteUrl";
@@ -111,13 +113,13 @@ export default async function FilmDetailPage({ params }: FilmDetailPageProps) {
     <>
       <Header activePath="detail" />
       <main id="main-content">
-        <article className="mx-auto max-w-[1152px] px-6 pb-8 pt-6 md:pb-10 md:pt-8">
+        <Container as="article" className="pb-8 pt-6 md:pb-10 md:pt-8">
           <div>
             <Link
               href="/films"
-              className="focus-ring inline-flex h-[42px] items-center gap-2 rounded-[4px] border border-rule bg-surface px-4 text-[13px] font-medium leading-none text-ink transition-colors hover:bg-surface-muted"
+              className={buttonStyles({ variant: "outline", size: "md" })}
             >
-              <ArrowLeft className="h-3.5 w-3.5 translate-y-[0.5px]" aria-hidden="true" />
+              <ArrowLeft className="h-3.5 w-3.5 sm:-translate-y-1" aria-hidden="true" />
               <span>Back to films</span>
             </Link>
           </div>
@@ -136,24 +138,13 @@ export default async function FilmDetailPage({ params }: FilmDetailPageProps) {
             {/* Hero image (between meta and synopsis on mobile, right col on desktop) */}
             <div className="md:col-start-2 md:row-span-2 md:row-start-1">
               <div className="overflow-hidden bg-surface-muted">
-                {heroVisual ? (
-                  <div className="relative aspect-[1264/848] w-full md:aspect-[624/391]">
-                    <Image
-                      src={heroVisual.src}
-                      alt={heroVisual.alt}
-                      fill
-                      preload
-                      fetchPriority="high"
-                      sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1152px) 55vw, 624px"
-                      className="object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="flex aspect-[624/391] w-full flex-col items-center justify-center gap-2 border border-rule bg-surface-muted text-ink-secondary">
-                    <Film className="h-8 w-8 stroke-[1.5]" aria-hidden="true" />
-                    <span className="text-[13px]">Archival still unavailable</span>
-                  </div>
-                )}
+                <FilmStill
+                  image={heroVisual}
+                  aspectClass="aspect-[1264/848] md:aspect-[624/391]"
+                  sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1152px) 55vw, 624px"
+                  preload
+                  fallbackClassName="border border-rule bg-surface-muted text-ink-secondary"
+                />
               </div>
             </div>
 
@@ -164,7 +155,7 @@ export default async function FilmDetailPage({ params }: FilmDetailPageProps) {
               </p>
             </div>
           </div>
-        </article>
+        </Container>
 
         <ReviewSection
           reviews={film.reviews}

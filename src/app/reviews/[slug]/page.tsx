@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { FilmStill } from "@/components/films/FilmStill";
 import { RatingStars } from "@/components/films/RatingStars";
 import { Header } from "@/components/layout/Header";
 import { PortableBody } from "@/components/reviews/PortableBody";
 import { SpoilerToggle } from "@/components/reviews/SpoilerToggle";
+import { buttonStyles } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { getAllReviewSlugs, getReviewBySlug } from "@/lib/sanity/fetchers";
 import { resolveFilmImage } from "@/lib/sanity/image";
 
@@ -77,15 +79,15 @@ export default async function ReviewDetailPage({
   return (
     <>
       <Header activePath="detail" />
-      <main id="main-content" className="mx-auto max-w-[880px] px-6 pb-20 pt-8">
+      <Container as="main" id="main-content" size="narrow" className="pb-20 pt-8">
         <div>
           <Link
             href={
               review.movie ? `/films/${review.movie.slug}` : "/films"
             }
-            className="focus-ring inline-flex h-[42px] items-center gap-2 rounded-[4px] border border-rule bg-surface px-4 text-[13px] font-medium leading-none text-ink transition-colors hover:bg-surface-muted"
+            className={buttonStyles({ variant: "outline", size: "md" })}
           >
-            <ArrowLeft className="h-3.5 w-3.5 translate-y-[0.5px]" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 sm:-translate-y-1" aria-hidden="true" />
             <span>
               {review.movie
                 ? `Back to ${review.movie.title}`
@@ -162,17 +164,11 @@ export default async function ReviewDetailPage({
 
           {still && (
             <div className="mt-6 border border-rule bg-surface-muted p-2">
-              <div className="relative aspect-[1264/848] w-full overflow-hidden">
-                <Image
-                  src={still.src}
-                  alt={still.alt}
-                  fill
-                  preload
-                  fetchPriority="high"
-                  sizes="(max-width: 880px) calc(100vw - 80px), 780px"
-                  className="object-cover"
-                />
-              </div>
+              <FilmStill
+                image={still}
+                sizes="(max-width: 880px) calc(100vw - 80px), 780px"
+                preload
+              />
             </div>
           )}
 
@@ -198,7 +194,7 @@ export default async function ReviewDetailPage({
             </footer>
           )}
         </article>
-      </main>
+      </Container>
     </>
   );
 }

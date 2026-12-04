@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Container } from "../ui/Container";
 
 interface HeaderProps {
   activePath?: "home" | "films" | "reel" | "detail";
@@ -13,7 +14,7 @@ export function Header({ activePath = "home" }: HeaderProps) {
       >
         Skip to main content
       </a>
-      <div className="mx-auto flex h-16 max-w-[1152px] items-center justify-between px-6 md:h-[72px]">
+      <Container className="flex h-16 items-center justify-between md:h-[72px]">
         <Link
           href="/"
           className="focus-ring rounded-sm font-serif text-[26px] leading-none tracking-[-0.015em] text-ink transition-colors hover:text-accent md:text-[30px]"
@@ -33,7 +34,7 @@ export function Header({ activePath = "home" }: HeaderProps) {
             Films
           </Link>
         </nav>
-      </div>
+      </Container>
     </header>
   );
 }

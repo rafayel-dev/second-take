@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Button, buttonStyles } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 
 export default function GlobalError({
   reset,
@@ -9,7 +11,11 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <main className="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center px-6 py-16">
+    <Container
+      as="main"
+      size="compact"
+      className="flex min-h-screen flex-col justify-center py-16"
+    >
       <div className="rounded-[4px] border border-rule bg-surface p-8 text-center">
         <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">
           Projection Error
@@ -21,21 +27,22 @@ export default function GlobalError({
           An unexpected error occurred while fetching from the content store.
         </p>
         <div className="mt-6 flex justify-center gap-3">
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            size="sm"
             onClick={reset}
-            className="focus-ring inline-flex h-10 cursor-pointer items-center justify-center rounded-[4px] bg-accent px-5 text-[13px] font-medium text-surface transition-colors hover:bg-accent-hover"
+            className="px-5"
           >
             Try again
-          </button>
+          </Button>
           <Link
             href="/"
-            className="focus-ring inline-flex h-10 items-center justify-center rounded-[4px] border border-rule bg-surface px-5 text-[13px] font-medium text-ink transition-colors hover:bg-surface-muted"
+            className={buttonStyles({ variant: "outline", size: "sm", className: "px-5" })}
           >
             Back home
           </Link>
         </div>
       </div>
-    </main>
+    </Container>
   );
 }

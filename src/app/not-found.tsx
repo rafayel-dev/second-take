@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
+import { buttonStyles } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 
 export default function NotFound() {
   return (
     <>
       <Header />
-      <main id="main-content" className="mx-auto max-w-[680px] px-6 py-20">
+      <Container as="main" id="main-content" size="compact" className="py-20">
         <div className="rounded-[4px] border border-rule bg-surface p-8 text-center md:p-12">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">
             404 · Not Found
@@ -20,19 +22,19 @@ export default function NotFound() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/"
-              className="focus-ring inline-flex h-11 items-center justify-center rounded-[4px] bg-accent px-6 text-[14px] font-medium text-surface transition-colors hover:bg-accent-hover"
+              className={buttonStyles({ variant: "primary", size: "lg" })}
             >
               Go to homepage
             </Link>
             <Link
               href="/films"
-              className="focus-ring inline-flex h-11 items-center justify-center rounded-[4px] border border-rule bg-surface px-6 text-[14px] font-medium text-ink transition-colors hover:bg-surface-muted"
+              className={buttonStyles({ variant: "outline", size: "lg" })}
             >
               Browse films
             </Link>
           </div>
         </div>
-      </main>
+      </Container>
     </>
   );
 }

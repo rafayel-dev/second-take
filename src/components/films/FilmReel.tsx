@@ -1,27 +1,29 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { FilmItem } from "@/lib/sanity/types";
+import { Button } from "../ui/Button";
 import { TicketFilmCard } from "./TicketFilmCard";
 
 interface FilmReelProps {
   films: FilmItem[];
-  selectedFilmId: string | null;
-  onSelectFilm: (filmId: string) => void;
+  highlightedFilmId?: string | null;
   onOpenNote: (film: FilmItem) => void;
 }
 
 export function FilmReel({
   films,
-  selectedFilmId,
-  onSelectFilm,
+  highlightedFilmId = null,
   onOpenNote,
 }: FilmReelProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [trackIndex, setTrackIndex] = useState(0);
+  const [animateTrack, setAnimateTrack] = useState(true);
+  const [stepPx, setStepPx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  const safeIndex = films.length > 0 ? activeIndex % films.length : 0;
+  const safeIndex = films.length > 0 ? trackIndex % films.length : 0;
 
   const indicatorCount = Math.min(4, Math.max(1, films.length));
   const activeIndicator = useMemo(() => {
@@ -32,12 +34,67 @@ export function FilmReel({
     );
   }, [films.length, indicatorCount, safeIndex]);
 
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || films.length <= 1) return;
+
+    const measure = () => {
+      const first = track.children[0] as HTMLElement | undefined;
+      const second = track.children[1] as HTMLElement | undefined;
+      if (first && second) {
+        const nextStep = second.offsetLeft - first.offsetLeft;
+        if (nextStep > 0) {
+          setStepPx(nextStep);
+        }
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(measure);
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, [films.length]);
+
   const handleStep = useCallback(
     (delta: number) => {
       if (films.length <= 1) return;
-      setActiveIndex((prev) => (prev + delta + films.length) % films.length);
+
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReducedMotion) {
+        setAnimateTrack(false);
+        setTrackIndex((prev) => ((prev % films.length) + delta + films.length) % films.length);
+        return;
+      }
+
+      if (delta > 0) {
+        setAnimateTrack(true);
+        setTrackIndex((prev) => (prev >= films.length ? films.length : prev + 1));
+        return;
+      }
+
+      if (trackIndex <= 0) {
+        setAnimateTrack(false);
+        setTrackIndex(films.length);
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            setAnimateTrack(true);
+            setTrackIndex(films.length - 1);
+          });
+        });
+        return;
+      }
+
+      setAnimateTrack(true);
+      setTrackIndex((prev) => Math.max(0, prev - 1));
     },
-    [films.length]
+    [films.length, trackIndex]
   );
 
   useEffect(() => {
@@ -48,21 +105,53 @@ export function FilmReel({
     if (prefersReducedMotion) return;
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % films.length);
+      setAnimateTrack(true);
+      setTrackIndex((prev) => (prev >= films.length ? films.length : prev + 1));
     }, 4500);
 
     return () => window.clearInterval(timer);
   }, [films.length, isPaused]);
 
-  const orderedFilms = useMemo(() => {
-    if (films.length === 0) return [];
-    return [...films.slice(safeIndex), ...films.slice(0, safeIndex)];
-  }, [films, safeIndex]);
+  const trackItems = useMemo(() => {
+    const firstFilm = films[0];
+    if (!firstFilm) return [];
+    if (films.length === 1) {
+      return [{ film: firstFilm, key: firstFilm._id }];
+    }
+
+    const tailClones: FilmItem[] = [];
+    const minClones = 4;
+    while (tailClones.length < minClones) {
+      for (const film of films) {
+        tailClones.push(film);
+        if (tailClones.length >= minClones) break;
+      }
+    }
+
+    return [
+      ...films.map((film) => ({ film, key: film._id })),
+      ...tailClones.map((film, i) => ({
+        film,
+        key: `${film._id}-clone-${i}`,
+      })),
+    ];
+  }, [films]);
+
+  const handleTrackTransitionEnd = (event: React.TransitionEvent<HTMLDivElement>) => {
+    if (event.target !== trackRef.current || event.propertyName !== "transform") {
+      return;
+    }
+    if (trackIndex >= films.length && films.length > 1) {
+      setAnimateTrack(false);
+      setTrackIndex(0);
+    }
+  };
 
   const jumpToBucket = (bucketIndex: number) => {
     if (films.length <= 1) return;
     const target = Math.floor((bucketIndex / indicatorCount) * films.length);
-    setActiveIndex(target);
+    setAnimateTrack(true);
+    setTrackIndex(target);
   };
 
   return (
@@ -82,28 +171,43 @@ export function FilmReel({
     >
       <div className="relative flex items-center gap-4">
         {/* Desktop left arrow */}
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="square-md"
           onClick={() => handleStep(-1)}
           aria-label="Previous film in reel"
           disabled={films.length <= 1}
-          className="focus-ring hidden h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-surface text-ink transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50 md:inline-flex"
+          className="hidden shrink-0 md:inline-flex"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </Button>
 
         {/* Reel track */}
         <div className="min-w-0 flex-1 overflow-hidden py-2">
-          <div className="flex gap-4 md:gap-6">
-            {orderedFilms.slice(0, 4).map((film, index) => (
+          <div
+            ref={trackRef}
+            onTransitionEnd={handleTrackTransitionEnd}
+            style={{
+              transform: `translate3d(-${trackIndex * stepPx}px, 0, 0)`,
+            }}
+            className={`relative flex gap-4 will-change-transform md:gap-6 ${
+              animateTrack
+                ? "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                : "transition-none"
+            }`}
+          >
+            {trackItems.map(({ film, key }) => (
               <div
-                key={`${film._id}-${index}`}
+                key={key}
                 className="w-[82%] shrink-0 sm:w-[48%] md:w-[340px]"
               >
                 <TicketFilmCard
                   film={film}
-                  isSelected={film._id === selectedFilmId}
-                  onSelect={onSelectFilm}
+                  isHighlighted={
+                    highlightedFilmId
+                      ? film._id === highlightedFilmId
+                      : Boolean(film.editorPick)
+                  }
                   onOpenNote={onOpenNote}
                   sizes="(max-width: 767px) 82vw, 340px"
                 />
@@ -113,15 +217,16 @@ export function FilmReel({
         </div>
 
         {/* Desktop right arrow */}
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="square-md"
           onClick={() => handleStep(1)}
           aria-label="Next film in reel"
           disabled={films.length <= 1}
-          className="focus-ring hidden h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-surface text-ink transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50 md:inline-flex"
+          className="hidden shrink-0 md:inline-flex"
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
 
       {/* Indicators + Mobile arrows */}
@@ -146,24 +251,24 @@ export function FilmReel({
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="square-sm"
             onClick={() => handleStep(-1)}
             aria-label="Previous film in reel"
             disabled={films.length <= 1}
-            className="focus-ring inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-surface text-ink transition-colors hover:bg-surface-muted disabled:opacity-50"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="outline"
+            size="square-sm"
             onClick={() => handleStep(1)}
             aria-label="Next film in reel"
             disabled={films.length <= 1}
-            className="focus-ring inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-surface text-ink transition-colors hover:bg-surface-muted disabled:opacity-50"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { Film, X } from "lucide-react";
+import { X } from "lucide-react";
 import { resolveFilmImage } from "@/lib/sanity/image";
 import type { FilmItem } from "@/lib/sanity/types";
+import { Button, buttonStyles } from "../ui/Button";
+import { FilmStill } from "./FilmStill";
 import { RatingStars } from "./RatingStars";
 
 interface FilmNoteModalProps {
@@ -61,7 +62,7 @@ export function FilmNoteModal({ film, onClose }: FilmNoteModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4 backdrop-blur-[1px]"
+      className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4 backdrop-blur-[1px]"
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
@@ -73,7 +74,7 @@ export function FilmNoteModal({ film, onClose }: FilmNoteModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="film-note-modal-title"
-        className="w-full max-w-[540px] rounded-[4px] border border-rule bg-surface p-6 shadow-2xl"
+        className="animate-modal-in w-full max-w-[540px] rounded-[4px] border border-rule bg-surface p-6 shadow-2xl"
       >
         <div className="flex items-start justify-between gap-4 border-b border-rule pb-4">
           <div>
@@ -105,22 +106,10 @@ export function FilmNoteModal({ film, onClose }: FilmNoteModalProps) {
 
         <div className="mt-4">
           <div className="border border-rule bg-surface-muted p-2">
-            {posterVisual ? (
-              <div className="relative aspect-[1264/848] w-full overflow-hidden">
-                <Image
-                  src={posterVisual.src}
-                  alt={posterVisual.alt}
-                  fill
-                  sizes="(max-width: 600px) calc(100vw - 64px), 480px"
-                  className="object-cover"
-                />
-              </div>
-            ) : (
-              <div className="flex aspect-[1264/848] w-full flex-col items-center justify-center gap-2 text-ink-secondary">
-                <Film className="h-7 w-7 stroke-[1.5]" aria-hidden="true" />
-                <span className="text-[12px]">Archival still unavailable</span>
-              </div>
-            )}
+            <FilmStill
+              image={posterVisual}
+              sizes="(max-width: 600px) calc(100vw - 64px), 480px"
+            />
           </div>
 
           <p className="mt-4 text-[15px] leading-relaxed text-ink">
@@ -134,13 +123,9 @@ export function FilmNoteModal({ film, onClose }: FilmNoteModalProps) {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-rule pt-4">
-          <button
-            type="button"
-            onClick={onClose}
-            className="focus-ring inline-flex h-10 items-center justify-center rounded-[4px] border border-rule bg-surface px-4 text-[13px] font-medium text-ink transition-colors hover:bg-surface-muted cursor-pointer"
-          >
+          <Button variant="outline" size="sm" onClick={onClose}>
             Close
-          </button>
+          </Button>
           <Link
             href={
               film.reviewCount > 0
@@ -148,7 +133,7 @@ export function FilmNoteModal({ film, onClose }: FilmNoteModalProps) {
                 : `/films/${film.slug}`
             }
             onClick={onClose}
-            className="focus-ring inline-flex h-10 items-center justify-center rounded-[4px] bg-accent px-5 text-[13px] font-medium text-surface transition-colors hover:bg-accent-hover"
+            className={buttonStyles({ variant: "primary", size: "sm", className: "px-5" })}
           >
             {film.reviewCount > 0 ? "Read full review" : "Open film page"}
           </Link>

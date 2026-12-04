@@ -1,9 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Film } from "lucide-react";
 import { resolveFilmImage } from "@/lib/sanity/image";
 import type { FilmItem } from "@/lib/sanity/types";
+import { FilmStill } from "../films/FilmStill";
 import { RatingStars } from "../films/RatingStars";
+import { buttonStyles } from "../ui/Button";
+import { Container } from "../ui/Container";
 
 interface FeaturedFilmProps {
   film: FilmItem;
@@ -31,12 +32,12 @@ export function FeaturedFilm({
   const reviewHref = `/films/${film.slug}#reviews`;
 
   return (
-    <section
+    <Container
+      as="section"
       aria-labelledby="featured-film-heading"
-      className="mx-auto max-w-[1152px] px-6 pb-10 pt-8 md:pb-12 md:pt-12"
+      className="pb-10 pt-8 md:pb-12 md:pt-12"
     >
       <div className="grid grid-cols-1 gap-y-5 md:grid-cols-[minmax(0,1fr)_55%] md:grid-rows-[auto_auto] md:content-center md:items-center md:gap-x-10 md:gap-y-4 lg:grid-cols-[minmax(0,1fr)_624px] lg:gap-x-12">
-        {/* Top editorial header & metadata */}
         <div className="md:col-start-1 md:row-start-1 md:self-end">
           <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">
             {eyebrow}
@@ -54,51 +55,40 @@ export function FeaturedFilm({
           </h1>
           <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-ink-secondary md:mt-4">
             <span>{metaParts.join(" · ")}</span>
-            <span
-              aria-hidden="true"
-              className="h-3.5 w-px bg-rule"
-            />
+            <span aria-hidden="true" className="h-3.5 w-px bg-rule" />
             <RatingStars rating={film.averageRating} size="sm" />
           </div>
         </div>
 
-        {/* Hero image (2nd visually on mobile, right column spanning both rows on desktop) */}
         <div className="md:col-start-2 md:row-span-2 md:row-start-1">
           <Link
             href={`/films/${film.slug}`}
             className="focus-ring group block overflow-hidden bg-surface-muted"
             aria-label={`Open ${film.title} film details`}
           >
-            {heroVisual ? (
-              <div className="relative aspect-[1264/848] w-full md:aspect-[624/391]">
-                <Image
-                  src={heroVisual.src}
-                  alt={heroVisual.alt}
-                  fill
-                  preload
-                  fetchPriority="high"
-                  sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1152px) 55vw, 624px"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-                />
-              </div>
-            ) : (
-              <div className="flex aspect-[624/391] w-full flex-col items-center justify-center gap-2 border border-rule bg-surface-muted text-ink-secondary">
-                <Film className="h-8 w-8 stroke-[1.5]" aria-hidden="true" />
-                <span className="text-[13px]">Archival still unavailable</span>
-              </div>
-            )}
+            <FilmStill
+              image={heroVisual}
+              aspectClass="aspect-[1264/848] md:aspect-[624/391]"
+              sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1152px) 55vw, 624px"
+              preload
+              imageClassName="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+              fallbackClassName="border border-rule bg-surface-muted text-ink-secondary"
+            />
           </Link>
         </div>
 
-        {/* Synopsis & CTA (below image on mobile, below metadata on desktop) */}
         <div className="md:col-start-1 md:row-start-2 md:self-start">
-          <p className="max-w-[390px] text-[15px] leading-[1.58] text-ink">
+          <p className="max-w-[360px] text-[15px] leading-[1.58] text-ink">
             {film.synopsis}
           </p>
           <div className="mt-6">
             <Link
               href={reviewHref}
-              className="focus-ring inline-flex h-11 w-full items-center justify-center rounded-[4px] bg-accent px-6 text-[14px] font-medium text-surface transition-colors hover:bg-accent-hover md:w-auto"
+              className={buttonStyles({
+                variant: "primary",
+                size: "lg",
+                fullWidth: true,
+              })}
             >
               {ctaLabel}
             </Link>
@@ -106,8 +96,7 @@ export function FeaturedFilm({
         </div>
       </div>
 
-      {/* Section bottom rule */}
       <hr className="mt-10 border-t border-rule md:mt-12" />
-    </section>
+    </Container>
   );
 }

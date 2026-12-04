@@ -12,6 +12,8 @@ import type {
 import { FilmFilters } from "../films/FilmFilters";
 import { FilmGrid } from "../films/FilmGrid";
 import { FilmPagination } from "../films/FilmPagination";
+import { Button } from "../ui/Button";
+import { Container } from "../ui/Container";
 
 const FilmList = dynamic(() =>
   import("../films/FilmList").then((mod) => mod.FilmList)
@@ -39,6 +41,7 @@ interface DiscoverFilmsProps {
   selectedSort: FilmSortOption;
   showFilters?: boolean;
   showPagination?: boolean;
+  highlightedFilmId?: string | null;
 }
 
 export function DiscoverFilms({
@@ -57,6 +60,7 @@ export function DiscoverFilms({
   selectedSort,
   showFilters = true,
   showPagination = true,
+  highlightedFilmId = null,
 }: DiscoverFilmsProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -85,18 +89,7 @@ export function DiscoverFilms({
     };
   }, [selectedGenre, selectedYear, selectedSort, page]);
 
-  // Default selected card matches Figma prototype (Editor's Pick or first film on page 1)
-  const initialSelectedId =
-    films.find((film) => film.editorPick)?._id ?? films[0]?._id ?? null;
-
-  const [selectedFilmId, setSelectedFilmId] = useState<string | null>(
-    initialSelectedId
-  );
   const [activeNoteFilm, setActiveNoteFilm] = useState<FilmItem | null>(null);
-
-  const effectiveSelectedId = films.some((f) => f._id === selectedFilmId)
-    ? selectedFilmId
-    : films.find((film) => film.editorPick)?._id ?? films[0]?._id ?? null;
 
   const updateQueryParams = (updates: {
     genre?: string;
@@ -128,10 +121,6 @@ export function DiscoverFilms({
     });
   };
 
-  const handleToggleSelect = (filmId: string) => {
-    setSelectedFilmId((prev) => (prev === filmId ? null : filmId));
-  };
-
   const resetAllFilters = () => {
     const reset = {
       genre: "all",
@@ -161,9 +150,10 @@ export function DiscoverFilms({
     );
 
   return (
-    <section
+    <Container
+      as="section"
       aria-labelledby="discover-films-heading"
-      className="mx-auto max-w-[1152px] px-6 pb-16 md:pb-20"
+      className="pb-16 md:pb-20"
     >
       {showFilters ? (
         <FilmFilters
@@ -203,13 +193,14 @@ export function DiscoverFilms({
           <p className="mt-2 text-[14px] text-ink-secondary">
             Try clearing your genre or release year selection to browse the full catalog.
           </p>
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            size="sm"
             onClick={resetAllFilters}
-            className="focus-ring mt-5 inline-flex h-10 cursor-pointer items-center justify-center rounded-[4px] bg-accent px-5 text-[13px] font-medium text-surface transition-colors hover:bg-accent-hover"
+            className="mt-5 px-5"
           >
             Reset filters
-          </button>
+          </Button>
         </div>
       ) : layout === "list" ? (
         <>
@@ -226,17 +217,16 @@ export function DiscoverFilms({
         </>
       ) : layout === "reel" ? (
         <FilmReel
+          key={films.map((film) => film._id).join("|")}
           films={films}
-          selectedFilmId={effectiveSelectedId}
-          onSelectFilm={handleToggleSelect}
+          highlightedFilmId={highlightedFilmId}
           onOpenNote={setActiveNoteFilm}
         />
       ) : (
         <>
           <FilmGrid
             films={films}
-            selectedFilmId={effectiveSelectedId}
-            onSelectFilm={handleToggleSelect}
+            highlightedFilmId={highlightedFilmId}
             onOpenNote={setActiveNoteFilm}
           />
           {showPagination && (
@@ -257,6 +247,6 @@ export function DiscoverFilms({
           onClose={() => setActiveNoteFilm(null)}
         />
       )}
-    </section>
+    </Container>
   );
 }

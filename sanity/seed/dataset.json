@@ -886,8 +886,7 @@
           "_key": "home-hero",
           "_type": "heroBlock",
           "eyebrow": "EDITOR'S PICK",
-          "ctaLabel": "Read reviews",
-          "featuredMovie": { "_type": "reference", "_ref": "movie-the-quiet-harbor" }
+          "ctaLabel": "Read reviews"
         },
         {
           "_key": "home-discover",
@@ -913,8 +912,7 @@
           "_key": "films-hero",
           "_type": "heroBlock",
           "eyebrow": "EDITOR'S PICK",
-          "ctaLabel": "Read reviews",
-          "featuredMovie": { "_type": "reference", "_ref": "movie-the-quiet-harbor" }
+          "ctaLabel": "Read reviews"
         },
         {
           "_key": "films-discover",
@@ -940,8 +938,7 @@
           "_key": "reel-hero",
           "_type": "heroBlock",
           "eyebrow": "EDITOR'S PICK",
-          "ctaLabel": "Read reviews",
-          "featuredMovie": { "_type": "reference", "_ref": "movie-the-quiet-harbor" }
+          "ctaLabel": "Read reviews"
         },
         {
           "_key": "reel-discover",

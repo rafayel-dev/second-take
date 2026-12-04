@@ -4,6 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 const systemChromePath =
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const hasSystemChrome = fs.existsSync(systemChromePath);
+const port = Number(process.env.PLAYWRIGHT_PORT || 3005);
 
 export default defineConfig({
   testDir: "./tests",
@@ -12,7 +13,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL: `http://127.0.0.1:${port}`,
     trace: "on-first-retry",
     ...(hasSystemChrome ? { channel: "chrome" } : {}),
   },
@@ -23,9 +24,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run start -- -p 3000 -H 127.0.0.1",
-    url: "http://127.0.0.1:3000",
-    reuseExistingServer: !process.env.CI,
+    command: `npm run start -- -p ${port} -H 127.0.0.1`,
+    url: `http://127.0.0.1:${port}`,
+    reuseExistingServer: false,
     timeout: 120000,
   },
 });

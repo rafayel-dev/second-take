@@ -97,7 +97,8 @@ export const movieSchema = defineType({
     defineField({
       name: "editorPick",
       title: "Editor's Pick",
-      description: "Highlights this film in the homepage Editor's Pick hero section.",
+      description:
+        "Highlights this film in the Editor's Pick hero section and as the featured terracotta card.",
       type: "boolean",
       initialValue: false,
     }),

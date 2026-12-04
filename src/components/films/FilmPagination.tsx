@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Button } from "../ui/Button";
 
 interface FilmPaginationProps {
   page: number;
@@ -38,63 +39,53 @@ export function FilmPagination({
             aria-label="Film catalog pagination"
             className="flex items-center gap-2"
           >
-            <button
-              type="button"
+            <Button
+              variant="outline"
+              size="sm"
               disabled={page <= 1}
               onClick={() => onPageChange(page - 1)}
               aria-label="Previous page"
-              className={`focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-[4px] border border-rule px-3 text-[13px] font-medium leading-none transition-colors sm:px-3.5 ${
-                page <= 1
-                  ? "cursor-not-allowed bg-surface-muted text-ink-secondary/75"
-                  : "cursor-pointer bg-surface text-ink hover:bg-surface-muted"
-              }`}
+              className="gap-1.5"
             >
               <ArrowLeft
-                className="h-3.5 w-3.5 translate-y-[0.5px]"
+                className="h-3.5 w-3.5 sm:-translate-y-1"
                 aria-hidden="true"
               />
               <span className="hidden sm:inline">Previous</span>
-            </button>
+            </Button>
 
             <div className="flex items-center gap-2">
               {pages.map((pageNum) => {
                 const isActive = pageNum === page;
                 return (
-                  <button
+                  <Button
                     key={pageNum}
-                    type="button"
+                    variant={isActive ? "accent-square" : "outline"}
+                    size="square-sm"
                     onClick={() => onPageChange(pageNum)}
                     aria-label={`Page ${pageNum}`}
                     aria-current={isActive ? "page" : undefined}
-                    className={`focus-ring inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[4px] border text-[13px] font-medium transition-colors ${
-                      isActive
-                        ? "border-accent bg-accent text-surface"
-                        : "border-rule bg-surface text-ink hover:bg-surface-muted"
-                    }`}
                   >
                     {pageNum}
-                  </button>
+                  </Button>
                 );
               })}
             </div>
 
-            <button
-              type="button"
+            <Button
+              variant="outline"
+              size="sm"
               disabled={page >= totalPages}
               onClick={() => onPageChange(page + 1)}
               aria-label="Next page"
-              className={`focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-[4px] border border-rule px-3 text-[13px] font-medium leading-none transition-colors sm:px-3.5 ${
-                page >= totalPages
-                  ? "cursor-not-allowed bg-surface-muted text-ink-secondary/75"
-                  : "cursor-pointer bg-surface text-ink hover:bg-surface-muted"
-              }`}
+              className="gap-1.5"
             >
               <span className="hidden sm:inline">Next</span>
               <ArrowRight
-                className="h-3.5 w-3.5 translate-y-[0.5px]"
+                className="h-3.5 w-3.5 sm:-translate-y-1"
                 aria-hidden="true"
               />
-            </button>
+            </Button>
           </nav>
         )}
       </div>

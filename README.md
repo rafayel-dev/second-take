@@ -26,18 +26,19 @@ All editorial content—movies, genres, authors, scored and unrated reviews, sub
 
 ## 3. Features
 
-- **Editorial Hero ("Editor's Pick"):** Featured film spotlight with responsive desktop two-column and mobile stacked ordering, rating summary, and direct review link.
-- **Multi-Layout Film Discovery:**
-  - **Grid Layout (`/`)**: 45-degree chamfered two-piece ticket-stub film cards, active terracotta card highlighting, `6` films per page, result count (`Showing 1–6 of 18 films`), and pagination.
-  - **Editorial List Layout (`/films`)**: Clean horizontal directory rows with 3:2 thumbnails, metadata, and star/unrated indicators.
-  - **Auto-Looping Reel (`/reel`)**: Interactive carousel (`Auto-looping reel · Hover to pause` on desktop, `Auto-looping reel · Use arrows to step` on mobile) with keyboard/arrow controls, position indicators, and `prefers-reduced-motion` support.
-- **Real Filtering, Sorting & Pagination:** URL-synchronized (`?genre=&year=&sort=&page=`) filtering by Genre and Release Year, sorting (`Highest rated`, `Newest first`, `Oldest first`, `Title (A–Z)`, `Editor's order`), automatic page reset on filter change, and strict unrated-last handling under rating sorts.
+- **Editorial Hero ("Editor's Pick"):** Featured film spotlight with responsive desktop two-column and mobile stacked ordering, rating summary, and direct review link. Automatically follows the film marked `Editor's Pick` in Sanity CMS or an explicit page-level `Featured Movie Override`.
+- **Multi-Layout Film Discovery (Reusable CMS Block):**
+  - The **`Film Collection Block`** (`filmCollectionBlock`) renders dynamically in any of three presentation layouts configured in Sanity Studio, and all three are pre-wired across dedicated preview routes:
+    - **Grid Layout (`/`)**: 45-degree chamfered two-piece ticket-stub film cards (`6` films per page), CMS-driven terracotta card highlighting (`Editor's Pick` or hero override), result count (`Showing 1–6 of 18 films`), and pagination.
+    - **Editorial List Layout (`/films`)**: Horizontal directory rows with 3:2 thumbnails, metadata, and star/unrated indicators.
+    - **Auto-Looping Reel (`/reel`)**: Smooth sliding carousel (`Auto-looping reel · Hover to pause` on desktop, `Auto-looping reel · Use arrows to step` on mobile) with seamless infinite wrap, keyboard/arrow controls, position indicators, and `prefers-reduced-motion` support.
+- **Custom Editorial Filters, Sorting & Pagination:** Custom accessible `Select` dropdown controls (`Genre`, `Release year`, `Sort`) synchronized via URL parameters (`?genre=&year=&sort=&page=`), sorting (`Highest rated`, `Newest first`, `Oldest first`, `Title (A–Z)`, `Editor's order`), automatic page reset on filter change, and strict unrated-last ordering under rating sorts.
 - **Interactive Card Actions:**
-  - `View note`: Opens an accessible editorial note dialog (`Escape` and focus restoration).
-  - `Read review`: Navigates directly to the review section on the film detail page.
-  - `⋮` Overflow menu: Highlight/unhighlight card, view editorial note, open review/film page, or copy share URL.
+  - `View note`: Opens an accessible editorial note dialog with soft modal entrance, `Escape` key handling, and focus restoration.
+  - `Read review`: Displayed on highlighted featured cards to jump directly to the film's review section.
+  - `⋮` Overflow menu: Public-facing actions (`View editorial note`, `Read review` / `Film details`, and `Copy link`).
 - **Film & Review Pages:**
-  - `/films/[slug]`: Film hero, metadata, aggregate review score, critic headline, `Story` / `Performances` / `Visuals` half-star sub-ratings, and interactive `Show spoilers` / `Hide spoilers` commentary toggle.
+  - `/films/[slug]`: Film hero, metadata, aggregate review score, critic headline, `Story` / `Performances` / `Visuals` half-star sub-ratings, and smooth accordion `Show spoilers` / `Hide spoilers` commentary toggle.
   - `/reviews/[slug]`: Standalone critic dispatch with author biography, score breakdown, and spoiler discussion.
 - **Sanity Studio & On-Demand Revalidation:** Embedded Studio at `/studio` and authenticated `POST /api/revalidate` webhook handler for instant cache invalidation.
 - **SEO & Accessibility:** Dynamic `generateMetadata`, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, JSON-LD (`WebSite` and `Movie` schemas), semantic landmarks, keyboard navigation, and WCAG 2.2 AA color contrast.
@@ -87,10 +88,11 @@ All editorial content—movies, genres, authors, scored and unrated reviews, sub
 │   │   └── sitemap.ts
 │   ├── components/
 │   │   ├── cms/                 # Dynamic Sanity block renderer
-│   │   ├── films/               # Card, Grid, List, Reel, Filters, Pagination, Stars, Modal
+│   │   ├── films/               # Card, Grid, List, Reel, Still, Filters, Pagination, Stars, Modal
 │   │   ├── home/                # FeaturedFilm, DiscoverFilms
 │   │   ├── layout/              # Header
-│   │   └── reviews/             # ReviewSection, PortableBody, SpoilerToggle
+│   │   ├── reviews/             # ReviewSection, PortableBody, SpoilerToggle
+│   │   └── ui/                  # Shared Button, Container, and custom Select primitives
 │   └── lib/sanity/
 │       ├── client.ts
 │       ├── fetchers.ts
@@ -169,12 +171,17 @@ Open [http://localhost:3000](http://localhost:3000):
 
 ---
 
-## 9. Sanity Project and Studio Setup
+## 9. Sanity Project, Studio & Reviewer Access
 
 1. Create a project at [sanity.io/manage](https://www.sanity.io/manage) with dataset `production`.
 2. Add your local and production origins (`http://localhost:3000`, `https://your-domain.vercel.app`) under **API -> CORS origins** with **Allow credentials** enabled so embedded `/studio` can authenticate.
 3. Add `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET=production` to `.env.local`.
 4. Navigate to [http://localhost:3000/studio](http://localhost:3000/studio) to sign in and manage **Movies**, **Reviews**, **Authors**, **Genres**, and **Editorial Pages**.
+5. **Testing CMS Edits Live:**
+   - **Switch Homepage Layout:** Open **Editorial Pages → Second Take (`home`) → Discover films → Presentation Layout** and toggle between `Film Card Grid`, `Editorial List`, and `Auto-Looping Reel`.
+   - **Switch Highlighted Hero & Featured Card:** Toggle `Editor's Pick` on any **Movie** document (or set `Featured Movie Override` inside an Editorial Page's `Hero Block`). Both the homepage Hero and terracotta card update together.
+6. **Granting Evaluator / Reviewer Access to `/studio`:**
+   - Sanity Studio requires project-member authentication (you cannot disable auth cleanly without exposing write permissions). On Sanity's Free plan, you can invite up to **20 members** under [sanity.io/manage](https://www.sanity.io/manage) **→ Project → Members** using either **`Administrator`** (can edit and publish CMS test changes) or **`Viewer`** (read-only). For quick assessment review, invite the reviewer's email or create a dedicated demo Sanity account with `Administrator` access and share those demo credentials (never your personal credentials or `.env.local` tokens).
 
 ---
 
@@ -233,7 +240,7 @@ npm run build
 npm run start
 ```
 
-Run end-to-end Playwright verification (with production server):
+Run end-to-end Playwright verification (`playwright.config.ts` launches a fresh production server on port `3005`, configurable via `PLAYWRIGHT_PORT`):
 
 ```bash
 npm run test:e2e
@@ -255,4 +262,4 @@ npm run test:e2e
 
 - **Local dataset mode without `.env.local`:** When `NEXT_PUBLIC_SANITY_PROJECT_ID` is unset, [fetchers.ts](src/lib/sanity/fetchers.ts) evaluates the project's GROQ queries locally via `groq-js` against `sanity/seed/dataset.json`. Once `.env.local` is configured and `npm run seed` is executed, all reads and images (`cdn.sanity.io`) are served directly from Sanity Content Lake.
 - **Sample stills & missing-asset state:** Films 1–17 include 3:2 editorial stills stored in `public/images/films/`, while Film 18 (`After the Regatta`) intentionally omits a poster to exercise the graceful missing-still fallback state without layout shift.
-- **Sanity Studio OAuth:** Embedded Studio (`/studio`) authenticates via Sanity OAuth (`Google` or `GitHub` recommended). Make sure `http://localhost:3000` and your deployed URL are added under Sanity **API → CORS origins** with **Allow credentials** enabled.
+- **Sanity Studio Authentication:** Embedded Studio (`/studio`) authenticates via Sanity user accounts (`Google`, `GitHub`, or email/password). Make sure `http://localhost:3000` and your deployed URL are added under Sanity **API → CORS origins** with **Allow credentials** enabled, and invite evaluators in **Project → Members** if they need to edit live content on the deployed Studio.
