@@ -83,9 +83,9 @@ export default async function ReviewDetailPage({
             href={
               review.movie ? `/films/${review.movie.slug}` : "/films"
             }
-            className="focus-ring inline-flex h-[42px] items-center gap-2 rounded-[4px] border border-rule bg-surface px-4 text-[13px] font-medium text-ink transition-colors hover:bg-surface-muted"
+            className="focus-ring inline-flex h-[42px] items-center gap-2 rounded-[4px] border border-rule bg-surface px-4 text-[13px] font-medium leading-none text-ink transition-colors hover:bg-surface-muted"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 translate-y-[0.5px]" aria-hidden="true" />
             <span>
               {review.movie
                 ? `Back to ${review.movie.title}`

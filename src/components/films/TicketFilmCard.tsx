@@ -93,113 +93,167 @@ export function TicketFilmCard({
     >
       {/* Top chamfered frame */}
       <div
-        className={`ticket-top-outer p-px transition-colors duration-200 ${
-          isSelected ? "bg-accent" : "bg-border"
+        className={`ticket-top-clip relative border px-4 pb-4 pt-3.5 transition-colors duration-200 ${
+          isSelected
+            ? "border-accent bg-accent text-surface"
+            : "border-rule bg-surface text-ink"
         }`}
-        style={{
-          backgroundColor: isSelected ? "var(--color-accent)" : "var(--color-border)",
-        }}
       >
-        <div
-          className={`ticket-top-inner px-4 pb-4 pt-3.5 transition-colors duration-200 ${
-            isSelected ? "bg-accent text-surface" : "bg-surface text-ink"
+        <div className="flex items-baseline justify-between gap-2 pb-3">
+          <h3 className="min-w-0 truncate font-serif text-[22px] leading-[1.15] tracking-[-0.01em]">
+            <Link
+              href={filmHref}
+              className={`focus-ring rounded-sm transition-opacity hover:opacity-80 ${
+                isSelected ? "text-surface" : "text-ink"
+              }`}
+            >
+              {film.title}
+            </Link>
+          </h3>
+          <RatingStars
+            rating={film.averageRating}
+            size="xs"
+            variant={isSelected ? "on-accent" : "default"}
+            className="shrink-0"
+          />
+        </div>
+
+        <Link
+          href={filmHref}
+          aria-label={`View ${film.title} (${film.releaseYear})`}
+          className={`focus-ring group block border p-[7px] transition-colors duration-200 ${
+            isSelected
+              ? "border-surface/30 bg-accent-mat"
+              : "border-rule bg-surface-muted"
           }`}
         >
-          <div className="flex items-baseline justify-between gap-2 pb-3">
-            <h3 className="min-w-0 truncate font-serif text-[22px] leading-[1.15] tracking-[-0.01em]">
-              <Link
-                href={filmHref}
-                className={`focus-ring rounded-sm transition-opacity hover:opacity-80 ${
-                  isSelected ? "text-surface" : "text-ink"
-                }`}
-              >
-                {film.title}
-              </Link>
-            </h3>
-            <RatingStars
-              rating={film.averageRating}
-              size="xs"
-              variant={isSelected ? "on-accent" : "default"}
-              className="shrink-0"
-            />
-          </div>
+          {posterVisual ? (
+            <div className="relative aspect-[1264/848] w-full overflow-hidden">
+              <Image
+                src={posterVisual.src}
+                alt={posterVisual.alt}
+                fill
+                priority={priority}
+                sizes={sizes}
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              />
+            </div>
+          ) : (
+            <div
+              className={`flex aspect-[1264/848] w-full flex-col items-center justify-center gap-2 ${
+                isSelected ? "text-surface/80" : "text-ink-secondary"
+              }`}
+            >
+              <Film className="h-7 w-7 stroke-[1.5]" aria-hidden="true" />
+              <span className="text-[12px]">Archival still unavailable</span>
+            </div>
+          )}
+        </Link>
 
-          <Link
-            href={filmHref}
-            aria-label={`View ${film.title} (${film.releaseYear})`}
-            className={`focus-ring group block border p-[7px] transition-colors duration-200 ${
-              isSelected
-                ? "border-surface/30 bg-accent-mat"
-                : "border-rule bg-surface-muted"
-            }`}
-          >
-            {posterVisual ? (
-              <div className="relative aspect-[1264/848] w-full overflow-hidden">
-                <Image
-                  src={posterVisual.src}
-                  alt={posterVisual.alt}
-                  fill
-                  priority={priority}
-                  sizes={sizes}
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                />
-              </div>
-            ) : (
-              <div
-                className={`flex aspect-[1264/848] w-full flex-col items-center justify-center gap-2 ${
-                  isSelected ? "text-surface/80" : "text-ink-secondary"
-                }`}
-              >
-                <Film className="h-7 w-7 stroke-[1.5]" aria-hidden="true" />
-                <span className="text-[12px]">Archival still unavailable</span>
-              </div>
-            )}
-          </Link>
-        </div>
+        {!isSelected && (
+          <>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 9 9"
+              className="pointer-events-none absolute -bottom-px -left-px h-[9px] w-[9px]"
+            >
+              <line
+                x1="0"
+                y1="1"
+                x2="8"
+                y2="9"
+                stroke="var(--color-border)"
+                strokeWidth="2.2"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 9 9"
+              className="pointer-events-none absolute -bottom-px -right-px h-[9px] w-[9px]"
+            >
+              <line
+                x1="9"
+                y1="1"
+                x2="1"
+                y2="9"
+                stroke="var(--color-border)"
+                strokeWidth="2.2"
+              />
+            </svg>
+          </>
+        )}
       </div>
 
       {/* Bottom chamfered ticket stub */}
       <div
-        className="ticket-stub-outer p-px transition-colors duration-200"
-        style={{
-          backgroundColor: isSelected ? "var(--color-accent)" : "var(--color-border)",
-        }}
+        className={`ticket-stub-clip relative flex items-center justify-between gap-3 border px-4 py-3.5 transition-colors duration-200 ${
+          isSelected
+            ? "border-accent bg-accent text-surface"
+            : "border-rule bg-surface text-ink"
+        }`}
       >
-        <div
-          className={`ticket-stub-inner flex items-center justify-between gap-3 px-4 py-3.5 transition-colors duration-200 ${
-            isSelected ? "bg-accent text-surface" : "bg-surface text-ink"
-          }`}
-        >
-          <div className="min-w-0">
-            <p
-              className={`truncate text-[13px] leading-snug ${
-                isSelected ? "text-surface/90" : "text-ink-secondary"
-              }`}
-            >
-              {stubMeta}
-            </p>
-            <div className="mt-1">
-              {isSelected ? (
-                <Link
-                  href={film.reviewCount > 0 ? reviewHref : filmHref}
-                  className="focus-ring inline-block rounded-sm text-[13px] font-medium text-surface underline underline-offset-4 transition-opacity hover:opacity-85"
-                >
-                  {film.reviewCount > 0 ? "Read review" : "Open film"}
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => onOpenNote(film)}
-                  className="focus-ring inline-block cursor-pointer rounded-sm text-[13px] font-medium text-ink underline-offset-4 transition-colors hover:text-accent hover:underline"
-                >
-                  View note
-                </button>
-              )}
-            </div>
+        <div className="min-w-0">
+          <p
+            className={`truncate text-[13px] leading-snug ${
+              isSelected ? "text-surface/90" : "text-ink-secondary"
+            }`}
+          >
+            {stubMeta}
+          </p>
+          <div className="mt-1">
+            {isSelected ? (
+              <Link
+                href={film.reviewCount > 0 ? reviewHref : filmHref}
+                className="focus-ring inline-block rounded-sm text-[13px] font-medium text-surface underline underline-offset-4 transition-opacity hover:opacity-85"
+              >
+                {film.reviewCount > 0 ? "Read review" : "Open film"}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onOpenNote(film)}
+                className="focus-ring inline-block cursor-pointer rounded-sm text-[13px] font-medium text-ink underline-offset-4 transition-colors hover:text-accent hover:underline"
+              >
+                View note
+              </button>
+            )}
           </div>
-
-          <div className="h-8 w-8 shrink-0" aria-hidden="true" />
         </div>
+
+        <div className="h-8 w-8 shrink-0" aria-hidden="true" />
+
+        {!isSelected && (
+          <>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 9 9"
+              className="pointer-events-none absolute -left-px -top-px h-[9px] w-[9px]"
+            >
+              <line
+                x1="8"
+                y1="0"
+                x2="0"
+                y2="8"
+                stroke="var(--color-border)"
+                strokeWidth="2.2"
+              />
+            </svg>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 9 9"
+              className="pointer-events-none absolute -right-px -top-px h-[9px] w-[9px]"
+            >
+              <line
+                x1="1"
+                y1="0"
+                x2="9"
+                y2="8"
+                stroke="var(--color-border)"
+                strokeWidth="2.2"
+              />
+            </svg>
+          </>
+        )}
       </div>
 
       {/* Overflow menu anchored outside clip-path stub so dropdown is never clipped */}

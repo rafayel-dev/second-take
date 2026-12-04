@@ -50,8 +50,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Ticket-stub 45-degree chamfered card geometry (exact 1px border on all edges) */
-.ticket-top-outer {
+/* Ticket-stub 45-degree chamfered card clip-paths */
+.ticket-top-clip {
   clip-path: polygon(
     0 0,
     100% 0,
@@ -62,18 +62,7 @@ body {
   );
 }
 
-.ticket-top-inner {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 7.4px),
-    calc(100% - 7.4px) 100%,
-    7.4px 100%,
-    0 calc(100% - 7.4px)
-  );
-}
-
-.ticket-stub-outer {
+.ticket-stub-clip {
   clip-path: polygon(
     8px 0,
     calc(100% - 8px) 0,
@@ -81,17 +70,6 @@ body {
     100% 100%,
     0 100%,
     0 8px
-  );
-}
-
-.ticket-stub-inner {
-  clip-path: polygon(
-    7.4px 0,
-    calc(100% - 7.4px) 0,
-    100% 7.4px,
-    100% 100%,
-    0 100%,
-    0 7.4px
   );
 }
 

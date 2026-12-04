@@ -43,13 +43,16 @@ export function FilmPagination({
               disabled={page <= 1}
               onClick={() => onPageChange(page - 1)}
               aria-label="Previous page"
-              className={`focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-[4px] border border-rule px-3 text-[13px] font-medium transition-colors sm:px-3.5 ${
+              className={`focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-[4px] border border-rule px-3 text-[13px] font-medium leading-none transition-colors sm:px-3.5 ${
                 page <= 1
                   ? "cursor-not-allowed bg-surface-muted text-ink-secondary/75"
                   : "cursor-pointer bg-surface text-ink hover:bg-surface-muted"
               }`}
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowLeft
+                className="h-3.5 w-3.5 translate-y-[0.5px]"
+                aria-hidden="true"
+              />
               <span className="hidden sm:inline">Previous</span>
             </button>
 
@@ -80,14 +83,17 @@ export function FilmPagination({
               disabled={page >= totalPages}
               onClick={() => onPageChange(page + 1)}
               aria-label="Next page"
-              className={`focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-[4px] border border-rule px-3 text-[13px] font-medium transition-colors sm:px-3.5 ${
+              className={`focus-ring inline-flex h-10 items-center justify-center gap-1.5 rounded-[4px] border border-rule px-3 text-[13px] font-medium leading-none transition-colors sm:px-3.5 ${
                 page >= totalPages
                   ? "cursor-not-allowed bg-surface-muted text-ink-secondary/75"
                   : "cursor-pointer bg-surface text-ink hover:bg-surface-muted"
               }`}
             >
               <span className="hidden sm:inline">Next</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight
+                className="h-3.5 w-3.5 translate-y-[0.5px]"
+                aria-hidden="true"
+              />
             </button>
           </nav>
         )}
