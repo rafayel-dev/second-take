@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useOptimistic, useRef, useState, useTransition } from "react";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import type {
   CollectionLayout,
@@ -10,10 +11,17 @@ import type {
 } from "@/lib/sanity/types";
 import { FilmFilters } from "../films/FilmFilters";
 import { FilmGrid } from "../films/FilmGrid";
-import { FilmList } from "../films/FilmList";
-import { FilmNoteModal } from "../films/FilmNoteModal";
 import { FilmPagination } from "../films/FilmPagination";
-import { FilmReel } from "../films/FilmReel";
+
+const FilmList = dynamic(() =>
+  import("../films/FilmList").then((mod) => mod.FilmList)
+);
+const FilmReel = dynamic(() =>
+  import("../films/FilmReel").then((mod) => mod.FilmReel)
+);
+const FilmNoteModal = dynamic(() =>
+  import("../films/FilmNoteModal").then((mod) => mod.FilmNoteModal)
+);
 
 interface DiscoverFilmsProps {
   heading?: string;
@@ -243,10 +251,12 @@ export function DiscoverFilms({
         </>
       )}
 
-      <FilmNoteModal
-        film={activeNoteFilm}
-        onClose={() => setActiveNoteFilm(null)}
-      />
+      {activeNoteFilm && (
+        <FilmNoteModal
+          film={activeNoteFilm}
+          onClose={() => setActiveNoteFilm(null)}
+        />
+      )}
     </section>
   );
 }

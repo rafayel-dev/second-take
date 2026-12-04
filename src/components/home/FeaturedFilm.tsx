@@ -75,7 +75,8 @@ export function FeaturedFilm({
                   src={heroVisual.src}
                   alt={heroVisual.alt}
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1152px) 55vw, 624px"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                 />

@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { ReviewSection } from "@/components/reviews/ReviewSection";
 import { getAllMovieSlugs, getMovieBySlug } from "@/lib/sanity/fetchers";
 import { resolveFilmImage } from "@/lib/sanity/image";
+import { siteUrl } from "@/lib/siteUrl";
 
 interface FilmDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -79,8 +80,6 @@ export default async function FilmDetailPage({ params }: FilmDetailPageProps) {
     film.runtime ? `${film.runtime} min` : null,
   ].filter(Boolean);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Movie",
@@ -143,7 +142,8 @@ export default async function FilmDetailPage({ params }: FilmDetailPageProps) {
                       src={heroVisual.src}
                       alt={heroVisual.alt}
                       fill
-                      priority
+                      preload
+                      fetchPriority="high"
                       sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1152px) 55vw, 624px"
                       className="object-cover"
                     />

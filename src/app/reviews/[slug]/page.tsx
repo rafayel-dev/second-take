@@ -167,7 +167,8 @@ export default async function ReviewDetailPage({
                   src={still.src}
                   alt={still.alt}
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="(max-width: 880px) calc(100vw - 80px), 780px"
                   className="object-cover"
                 />

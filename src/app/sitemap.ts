@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getAllMovieSlugs, getAllReviewSlugs } from "@/lib/sanity/fetchers";
+import { siteUrl } from "@/lib/siteUrl";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const [movieSlugs, reviewSlugs] = await Promise.all([
     getAllMovieSlugs(),
     getAllReviewSlugs(),

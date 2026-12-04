@@ -7,6 +7,7 @@ import {
   type RawSearchParams,
 } from "@/lib/sanity/searchParams";
 import type { EditorialPageData } from "@/lib/sanity/types";
+import { siteUrl } from "@/lib/siteUrl";
 
 interface HomePageProps {
   searchParams: Promise<RawSearchParams>;
@@ -70,7 +71,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     description:
       pageData.seoDescription ||
       "Independent film reviews, ratings, and curated cinema discovery.",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    url: siteUrl,
   };
 
   return (
