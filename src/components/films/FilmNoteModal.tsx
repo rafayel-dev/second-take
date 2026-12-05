@@ -15,6 +15,7 @@ interface FilmNoteModalProps {
 }
 
 export function FilmNoteModal({ film, onClose }: FilmNoteModalProps) {
+  const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
   const isOpen = Boolean(film);
@@ -32,6 +33,32 @@ export function FilmNoteModal({ film, onClose }: FilmNoteModalProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onCloseRef.current();
+        return;
+      }
+
+      if (event.key === "Tab" && modalRef.current) {
+        const focusables = Array.from(
+          modalRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!first || !last) return;
+
+        const active = document.activeElement as HTMLElement | null;
+        if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus({ preventScroll: true });
+        } else if (
+          event.shiftKey &&
+          (active === first || !modalRef.current.contains(active))
+        ) {
+          event.preventDefault();
+          last.focus({ preventScroll: true });
+        }
       }
     };
 
@@ -89,10 +116,11 @@ export function FilmNoteModal({ film, onClose }: FilmNoteModalProps) {
       }}
     >
       <div
+        ref={modalRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="film-note-modal-title"
-        className="animate-modal-in w-full max-w-[540px] rounded-[4px] border border-rule bg-surface p-6 shadow-2xl"
+        className="animate-modal-in max-h-[calc(100dvh-2rem)] w-full max-w-[540px] overflow-y-auto rounded-[4px] border border-rule bg-surface p-5 shadow-2xl sm:p-6"
       >
         <div className="flex items-start justify-between gap-4 border-b border-rule pb-4">
           <div>

@@ -42,7 +42,9 @@ export function FilmReel({
       const first = track.children[0] as HTMLElement | undefined;
       const second = track.children[1] as HTMLElement | undefined;
       if (first && second) {
-        const nextStep = second.offsetLeft - first.offsetLeft;
+        const nextStep =
+          second.getBoundingClientRect().left -
+          first.getBoundingClientRect().left;
         if (nextStep > 0) {
           setStepPx(nextStep);
         }
@@ -183,7 +185,7 @@ export function FilmReel({
         </Button>
 
         {/* Reel track */}
-        <div className="min-w-0 flex-1 overflow-hidden py-2">
+        <div className="-mx-0.5 min-w-0 flex-1 overflow-hidden px-0.5 py-2">
           <div
             ref={trackRef}
             onTransitionEnd={handleTrackTransitionEnd}

@@ -32,6 +32,11 @@ async function main() {
 
   const movies = await getAllMovies();
   assert.equal(movies.length, 18, "Expected 18 movies from GROQ");
+  assert.equal(
+    movies[0]?.reviews[0]?.reviewBody,
+    undefined,
+    "Expected card projection to omit heavy reviewBody essays"
+  );
 
   const movieSlugs = await getAllMovieSlugs();
   assert.equal(movieSlugs.length, 18, "Expected 18 movie slugs");
@@ -40,12 +45,17 @@ async function main() {
   assert.equal(reviewSlugs.length, 13, "Expected 13 published review slugs");
 
   const editorPick = await getEditorPickMovie();
-  assert.equal(editorPick?.slug, "the-quiet-harbor", "Expected The Quiet Harbor as editor pick");
-  assert.equal(editorPick?.averageRating, 4, "Expected The Quiet Harbor rating 4.0");
+  assert.ok(editorPick, "Expected an Editor's Pick movie");
+  assert.equal(editorPick.editorPick, true, "Expected resolved hero film to have editorPick enabled");
+  assert.ok(editorPick.averageRating !== null, "Expected Editor's Pick to have a rating");
 
   const quietHarbor = await getMovieBySlug("the-quiet-harbor");
   assert.equal(quietHarbor?.scoredReviewCount, 1);
   assert.equal(quietHarbor?.reviews[0]?.title, "Where the tide keeps secrets");
+  assert.ok(
+    (quietHarbor?.reviews[0]?.reviewBody?.length ?? 0) > 0,
+    "Expected detail query to include full reviewBody blocks"
+  );
   assert.equal(quietHarbor?.reviews[0]?.storyRating, 4.5);
   assert.equal(quietHarbor?.reviews[0]?.performancesRating, 4);
   assert.equal(quietHarbor?.reviews[0]?.visualsRating, 3.5);

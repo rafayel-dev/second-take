@@ -24,14 +24,10 @@ test.describe("Second Take E2E Verification", () => {
     await expect(page.getByRole("link", { name: "Second Take" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Films" })).toBeVisible();
     await expect(page.getByText("EDITOR'S PICK")).toBeVisible();
-    await expect(
-      page.getByRole("heading", { level: 1, name: "The Quiet Harbor" })
-    ).toBeVisible();
-    await expect(
-      page.getByText(
-        "Returning home to a fading coastal town, a lighthouse keeper finds letters lost at sea."
-      )
-    ).toBeVisible();
+    const heroHeading = page.locator("h1");
+    await expect(heroHeading).toBeVisible();
+    const heroTitle = (await heroHeading.innerText()).trim();
+    expect(heroTitle.length).toBeGreaterThan(0);
 
     await expect(page.getByText("Showing 1–6 of 18 films")).toBeVisible();
     await expect(page.locator("article[data-highlighted]")).toHaveCount(6);
@@ -39,7 +35,7 @@ test.describe("Second Take E2E Verification", () => {
     await expect(
       page
         .locator('article[data-highlighted="true"]')
-        .getByRole("heading", { name: "The Quiet Harbor" })
+        .getByRole("heading", { name: heroTitle })
     ).toBeVisible();
 
     // Scroll each image into view (respecting lazy loading) and verify it loads cleanly
@@ -140,6 +136,17 @@ test.describe("Second Take E2E Verification", () => {
       .evaluate((el) => el.getBoundingClientRect().x);
     expect(scrollYDuring).toBe(scrollYBefore);
     expect(Math.abs(headingXAfter - headingXBefore)).toBeLessThanOrEqual(0.5);
+
+    // Tab focus stays trapped inside the open dialog
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    const focusedInsideDialog = await page.evaluate(() => {
+      const modal = document.querySelector('[role="dialog"]');
+      return Boolean(modal && document.activeElement && modal.contains(document.activeElement));
+    });
+    expect(focusedInsideDialog).toBeTruthy();
+
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     const scrollYAfterClose = await page.evaluate(() => window.scrollY);
@@ -170,9 +177,12 @@ test.describe("Second Take E2E Verification", () => {
   }) => {
     await page.goto("/");
 
-    // Read reviews button navigates to film detail #reviews
+    // Read reviews CTA navigates to the active Editor's Pick film #reviews
     await page.getByRole("link", { name: "Read reviews" }).click();
-    await expect(page).toHaveURL(/\/films\/the-quiet-harbor#reviews/);
+    await expect(page).toHaveURL(/\/films\/[a-z0-9-]+#reviews/);
+
+    // Verify full review rendering, spoiler toggle, and standalone review route on The Quiet Harbor
+    await page.goto("/films/the-quiet-harbor");
     await expect(page.getByText("Clara Bennett")).toBeVisible();
     await expect(page.getByText("Where the tide keeps secrets")).toBeVisible();
 
@@ -226,6 +236,30 @@ test.describe("Second Take E2E Verification", () => {
     ).toHaveCount(1);
     await expect(allNextReelButtons.first()).toBeHidden();
     await expect(allNextReelButtons.last()).toBeVisible();
+
+    // Ensure card left border stays unclipped after stepping multiple slides on narrow mobile (360px)
+    await page.setViewportSize({ width: 360, height: 844 });
+    await page.goto("/reel");
+    for (let i = 0; i < 7; i++) {
+      await allNextReelButtons.last().click();
+    }
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(() => {
+            const vp = document.querySelector(
+              '[aria-label="Discover films reel"] .overflow-hidden'
+            );
+            const cards = document.querySelectorAll(
+              '[aria-label="Discover films reel"] article'
+            );
+            const sunday = cards[7];
+            if (!vp || !sunday) return -999;
+            return sunday.getBoundingClientRect().left - vp.getBoundingClientRect().left;
+          }),
+        { timeout: 3000 }
+      )
+      .toBeGreaterThanOrEqual(1.5);
     await page.setViewportSize({ width: 1280, height: 800 });
 
     // 404 route handling

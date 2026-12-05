@@ -11,6 +11,25 @@ interface FilmPaginationProps {
   onPageChange: (nextPage: number) => void;
 }
 
+function buildPageItems(
+  currentPage: number,
+  totalPages: number
+): Array<number | "ellipsis-start" | "ellipsis-end"> {
+  if (totalPages <= 5) {
+    return Array.from({ length: totalPages }, (_, index) => index + 1);
+  }
+
+  if (currentPage <= 2) {
+    return [1, 2, 3, "ellipsis-end", totalPages];
+  }
+
+  if (currentPage >= totalPages - 1) {
+    return [1, "ellipsis-start", totalPages - 2, totalPages - 1, totalPages];
+  }
+
+  return [1, "ellipsis-start", currentPage, "ellipsis-end", totalPages];
+}
+
 export function FilmPagination({
   page,
   pageSize,
@@ -24,7 +43,7 @@ export function FilmPagination({
 
   const startItem = (page - 1) * pageSize + 1;
   const endItem = Math.min(page * pageSize, totalCount);
-  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+  const pageItems = buildPageItems(page, totalPages);
 
   return (
     <div className="mt-8 border-t border-rule pt-6">
@@ -54,19 +73,31 @@ export function FilmPagination({
               <span className="hidden sm:inline">Previous</span>
             </Button>
 
-            <div className="flex items-center gap-2">
-              {pages.map((pageNum) => {
-                const isActive = pageNum === page;
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {pageItems.map((item) => {
+                if (typeof item !== "number") {
+                  return (
+                    <span
+                      key={item}
+                      aria-hidden="true"
+                      className="px-1 text-[13px] text-ink-secondary"
+                    >
+                      …
+                    </span>
+                  );
+                }
+
+                const isActive = item === page;
                 return (
                   <Button
-                    key={pageNum}
+                    key={item}
                     variant={isActive ? "accent-square" : "outline"}
                     size="square-sm"
-                    onClick={() => onPageChange(pageNum)}
-                    aria-label={`Page ${pageNum}`}
+                    onClick={() => onPageChange(item)}
+                    aria-label={`Page ${item}`}
                     aria-current={isActive ? "page" : undefined}
                   >
-                    {pageNum}
+                    {item}
                   </Button>
                 );
               })}

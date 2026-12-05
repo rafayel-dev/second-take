@@ -11,6 +11,7 @@ import { buttonStyles } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { getAllReviewSlugs, getReviewBySlug } from "@/lib/sanity/fetchers";
 import { resolveFilmImage } from "@/lib/sanity/image";
+import { getEffectiveReviewRating } from "@/lib/sanity/ratings";
 
 interface ReviewDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -70,11 +71,13 @@ export default async function ReviewDetailPage({
       )
     : null;
 
-  const publishedLabel = new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date(review.publishedAt));
+  const publishedLabel = review.publishedAt
+    ? new Intl.DateTimeFormat("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      }).format(new Date(review.publishedAt))
+    : null;
 
   return (
     <>
@@ -101,9 +104,11 @@ export default async function ReviewDetailPage({
             <span className="font-medium text-accent">
               {review.author?.name ?? "Staff Critic"}
             </span>
-            <time dateTime={review.publishedAt} className="text-ink-secondary">
-              {publishedLabel}
-            </time>
+            {publishedLabel && (
+              <time dateTime={review.publishedAt} className="text-ink-secondary">
+                {publishedLabel}
+              </time>
+            )}
           </div>
 
           <h1 className="mt-2 font-serif text-[36px] leading-[1.08] tracking-[-0.015em] text-ink md:text-[48px]">
@@ -128,7 +133,7 @@ export default async function ReviewDetailPage({
           <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3 border-y border-rule py-4">
             <div className="flex items-center gap-2.5 text-[13px] text-ink-secondary">
               <span className="font-medium text-ink">Overall</span>
-              <RatingStars rating={review.rating} size="sm" />
+              <RatingStars rating={getEffectiveReviewRating(review)} size="sm" />
             </div>
             {typeof review.storyRating === "number" && (
               <div className="flex items-center gap-2 text-[13px] text-ink-secondary">

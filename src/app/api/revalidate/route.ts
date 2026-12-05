@@ -23,8 +23,7 @@ function isAuthorized(req: NextRequest): boolean {
 
   const headerSecret =
     req.headers.get("x-sanity-webhook-secret") ||
-    req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ||
-    req.nextUrl.searchParams.get("secret");
+    req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
 
   if (!headerSecret) {
     return false;
@@ -88,11 +87,13 @@ export async function POST(req: NextRequest) {
       break;
     case "author":
       triggerTag("reviews");
+      triggerTag("movies");
       break;
     case "editorialPage":
       triggerTag("editorialPages");
       if (slugValue) {
         triggerTag(`editorialPage:${slugValue}`);
+        revalidatePath(slugValue === "home" ? "/" : `/${slugValue}`);
       }
       break;
     default:

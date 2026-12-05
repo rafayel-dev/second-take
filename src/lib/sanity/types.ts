@@ -54,10 +54,19 @@ export interface PortableTextSpan {
   marks?: string[];
 }
 
+export interface PortableTextMarkDef {
+  _key: string;
+  _type: string;
+  href?: string;
+}
+
 export interface PortableTextBlock {
   _type: "block";
   _key: string;
-  style?: "normal" | "h3" | "blockquote" | string;
+  style?: "normal" | "h2" | "h3" | "h4" | "blockquote" | string;
+  listItem?: "bullet" | "number" | string;
+  level?: number;
+  markDefs?: PortableTextMarkDef[];
   children: PortableTextSpan[];
 }
 
@@ -65,19 +74,19 @@ export type ReviewStatus = "published" | "draft" | "archived";
 
 export interface ReviewItem {
   _id: string;
-  title: string;
+  title?: string;
   slug: string;
   rating: number | null;
   storyRating?: number | null;
   performancesRating?: number | null;
   visualsRating?: number | null;
   excerpt: string;
-  reviewBody: PortableTextBlock[];
+  reviewBody?: PortableTextBlock[];
   spoilerText?: string | null;
-  publishedAt: string;
+  publishedAt?: string;
   featured: boolean;
   status: ReviewStatus;
-  author: Author | null;
+  author?: Author | null;
   movie?: {
     _id: string;
     title: string;

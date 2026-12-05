@@ -1,11 +1,10 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import {
   getDiscoverMovies,
   getEditorPickMovie,
   getLatestReviews,
 } from "@/lib/sanity/fetchers";
-import { normalizeMovie } from "@/lib/sanity/ratings";
+import { getEffectiveReviewRating, normalizeMovie } from "@/lib/sanity/ratings";
 import type {
   CollectionLayout,
   EditorialPageData,
@@ -30,40 +29,22 @@ interface PageRendererProps {
   };
 }
 
-function DiscoverSkeleton() {
-  return (
-    <Container
-      aria-busy="true"
-      aria-label="Loading films"
-      className="pb-16"
-    >
-      <div className="h-9 w-48 rounded bg-surface-muted" />
-      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {[1, 2, 3].map((item) => (
-          <div
-            key={item}
-            className="h-[340px] rounded-[4px] border border-rule bg-surface"
-          />
-        ))}
-      </div>
-    </Container>
-  );
-}
-
 export async function PageRenderer({
   pageData,
   defaultLayout,
   filterState,
 }: PageRendererProps) {
+  const sections = pageData.sections ?? [];
   const editorPickFallback = await getEditorPickMovie();
   const heroOverrideId =
-    pageData.sections.find(
+    sections.find(
       (section): section is HeroBlockData => section._type === "heroBlock"
     )?.featuredMovie?._id ?? null;
+  const highlightedHeroId = heroOverrideId ?? editorPickFallback?._id ?? null;
 
   return (
     <>
-      {pageData.sections.map(async (section) => {
+      {sections.map(async (section) => {
         switch (section._type) {
           case "heroBlock": {
             const heroMovie = section.featuredMovie
@@ -97,26 +78,25 @@ export async function PageRenderer({
             });
 
             return (
-              <Suspense key={section._key} fallback={<DiscoverSkeleton />}>
-                <DiscoverFilms
-                  heading={section.heading}
-                  subtitle={section.subtitle}
-                  layout={layout}
-                  films={result.films}
-                  totalCount={result.totalCount}
-                  page={result.page}
-                  pageSize={result.pageSize}
-                  totalPages={result.totalPages}
-                  genres={result.availableGenres}
-                  years={result.availableYears}
-                  selectedGenre={filterState.selectedGenre}
-                  selectedYear={filterState.selectedYear}
-                  selectedSort={filterState.selectedSort}
-                  showFilters={section.showFilters ?? true}
-                  showPagination={section.showPagination ?? true}
-                  highlightedFilmId={heroOverrideId}
-                />
-              </Suspense>
+              <DiscoverFilms
+                key={section._key}
+                heading={section.heading}
+                subtitle={section.subtitle}
+                layout={layout}
+                films={result.films}
+                totalCount={result.totalCount}
+                page={result.page}
+                pageSize={result.pageSize}
+                totalPages={result.totalPages}
+                genres={result.availableGenres}
+                years={result.availableYears}
+                selectedGenre={filterState.selectedGenre}
+                selectedYear={filterState.selectedYear}
+                selectedSort={filterState.selectedSort}
+                showFilters={section.showFilters ?? true}
+                showPagination={section.showPagination ?? true}
+                highlightedFilmId={highlightedHeroId}
+              />
             );
           }
 
@@ -183,7 +163,10 @@ export async function PageRenderer({
                         </Link>
                       </h3>
                       <div className="mt-2">
-                        <RatingStars rating={review.rating} size="xs" />
+                        <RatingStars
+                          rating={getEffectiveReviewRating(review)}
+                          size="xs"
+                        />
                       </div>
                       <p className="mt-3 text-[14px] leading-relaxed text-ink-secondary">
                         {review.excerpt}

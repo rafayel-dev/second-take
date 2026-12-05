@@ -9,6 +9,37 @@ import type {
 } from "./types";
 
 /**
+ * Resolve a single review's effective half-star score from its overall rating
+ * or the rounded average of its Story / Performances / Visuals sub-ratings.
+ */
+export function getEffectiveReviewRating(
+  review: Pick<
+    ReviewItem,
+    "rating" | "storyRating" | "performancesRating" | "visualsRating"
+  >
+): number | null {
+  if (typeof review.rating === "number" && !Number.isNaN(review.rating)) {
+    return review.rating;
+  }
+
+  const subRatings = [
+    review.storyRating,
+    review.performancesRating,
+    review.visualsRating,
+  ].filter(
+    (value): value is number => typeof value === "number" && !Number.isNaN(value)
+  );
+
+  if (subRatings.length === 0) {
+    return null;
+  }
+
+  const mean =
+    subRatings.reduce((sum, value) => sum + value, 0) / subRatings.length;
+  return Math.round(mean * 2) / 2;
+}
+
+/**
  * Compute an averaged half-star score from published, scored reviews.
  * Returns `null` when no scored review exists (preserving the "Unrated" state).
  */
@@ -23,23 +54,7 @@ export function computeMovieRating(reviews: ReviewItem[] | undefined): {
   );
 
   const scoredValues = publishedReviews
-    .map((review) => {
-      if (typeof review.rating === "number" && !Number.isNaN(review.rating)) {
-        return review.rating;
-      }
-      const subRatings = [
-        review.storyRating,
-        review.performancesRating,
-        review.visualsRating,
-      ].filter((value): value is number => typeof value === "number" && !Number.isNaN(value));
-
-      if (subRatings.length === 0) {
-        return null;
-      }
-      const mean =
-        subRatings.reduce((sum, value) => sum + value, 0) / subRatings.length;
-      return Math.round(mean * 2) / 2;
-    })
+    .map((review) => getEffectiveReviewRating(review))
     .filter((value): value is number => value !== null);
 
   const averageRating =

@@ -91,6 +91,8 @@ export const movieSchema = defineType({
     defineField({
       name: "featured",
       title: "Featured",
+      description:
+        "Prioritizes this film near the top when sorting by Editor's order.",
       type: "boolean",
       initialValue: false,
     }),
@@ -98,7 +100,7 @@ export const movieSchema = defineType({
       name: "editorPick",
       title: "Editor's Pick",
       description:
-        "Highlights this film in the Editor's Pick hero section and as the featured terracotta card.",
+        "Sets this film as the Editor's Pick hero and highlighted terracotta card (most recently published Editor's Pick takes priority).",
       type: "boolean",
       initialValue: false,
     }),

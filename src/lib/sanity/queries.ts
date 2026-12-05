@@ -22,6 +22,18 @@ export const AUTHOR_PROJECTION = `{
   "avatar": avatar${IMAGE_PROJECTION}
 }`;
 
+export const REVIEW_METRICS_PROJECTION = `{
+  _id,
+  "slug": slug.current,
+  rating,
+  storyRating,
+  performancesRating,
+  visualsRating,
+  excerpt,
+  featured,
+  status
+}`;
+
 export const REVIEW_SUMMARY_PROJECTION = `{
   _id,
   title,
@@ -37,6 +49,28 @@ export const REVIEW_SUMMARY_PROJECTION = `{
   featured,
   status,
   "author": author->${AUTHOR_PROJECTION}
+}`;
+
+export const MOVIE_CARD_PROJECTION = `{
+  _id,
+  title,
+  "slug": slug.current,
+  releaseYear,
+  runtime,
+  synopsis,
+  editorialNote,
+  featured,
+  editorPick,
+  displayOrder,
+  publishedAt,
+  "poster": poster${IMAGE_PROJECTION},
+  "heroImage": heroImage${IMAGE_PROJECTION},
+  "genre": genre->{
+    _id,
+    name,
+    "slug": slug.current
+  },
+  "reviews": *[_type == "review" && movie._ref == ^._id && status == "published"] | order(featured desc, publishedAt desc)${REVIEW_METRICS_PROJECTION}
 }`;
 
 export const MOVIE_PROJECTION = `{
@@ -64,13 +98,13 @@ export const MOVIE_PROJECTION = `{
   "reviews": *[_type == "review" && movie._ref == ^._id && status == "published"] | order(featured desc, publishedAt desc)${REVIEW_SUMMARY_PROJECTION}
 }`;
 
-export const ALL_MOVIES_QUERY = `*[_type == "movie"] | order(displayOrder asc, publishedAt desc)${MOVIE_PROJECTION}`;
+export const ALL_MOVIES_QUERY = `*[_type == "movie" && defined(slug.current)] | order(displayOrder asc, publishedAt desc)${MOVIE_CARD_PROJECTION}`;
 
 export const MOVIE_BY_SLUG_QUERY = `*[_type == "movie" && slug.current == $slug][0]${MOVIE_PROJECTION}`;
 
 export const ALL_MOVIE_SLUGS_QUERY = `*[_type == "movie" && defined(slug.current)]{ "slug": slug.current }`;
 
-export const EDITOR_PICK_QUERY = `*[_type == "movie" && editorPick == true] | order(displayOrder asc)[0]${MOVIE_PROJECTION}`;
+export const EDITOR_PICK_QUERY = `*[_type == "movie" && editorPick == true && defined(slug.current)] | order(_updatedAt desc, displayOrder asc)[0]${MOVIE_CARD_PROJECTION}`;
 
 export const ALL_GENRES_QUERY = `*[_type == "genre"] | order(name asc){
   _id,
@@ -99,8 +133,8 @@ export const EDITORIAL_PAGE_QUERY = `*[_type == "editorialPage" && slug.current 
     showPagination,
     limit,
     body,
-    "featuredMovie": featuredMovie->${MOVIE_PROJECTION},
-    "films": films[]->${MOVIE_PROJECTION}
+    "featuredMovie": featuredMovie->${MOVIE_CARD_PROJECTION},
+    "films": films[]->${MOVIE_CARD_PROJECTION}
   }
 }`;
 
@@ -139,7 +173,7 @@ export const REVIEW_BY_SLUG_QUERY = `*[_type == "review" && slug.current == $slu
 
 export const ALL_REVIEW_SLUGS_QUERY = `*[_type == "review" && status == "published" && defined(slug.current)]{ "slug": slug.current }`;
 
-export const LATEST_REVIEWS_QUERY = `*[_type == "review" && status == "published"] | order(publishedAt desc)[0...$limit]{
+export const LATEST_REVIEWS_QUERY = `*[_type == "review" && status == "published" && defined(slug.current)] | order(publishedAt desc)[0...$limit]{
   _id,
   title,
   "slug": slug.current,
@@ -148,26 +182,12 @@ export const LATEST_REVIEWS_QUERY = `*[_type == "review" && status == "published
   performancesRating,
   visualsRating,
   excerpt,
-  reviewBody,
-  spoilerText,
   publishedAt,
   featured,
   status,
-  "author": author->${AUTHOR_PROJECTION},
-  "movie": movie->{
+  "author": author->{
     _id,
-    title,
-    "slug": slug.current,
-    releaseYear,
-    runtime,
-    synopsis,
-    "genre": genre->{
-      _id,
-      name,
-      "slug": slug.current,
-      description
-    },
-    "poster": poster${IMAGE_PROJECTION},
-    "heroImage": heroImage${IMAGE_PROJECTION}
+    name,
+    "slug": slug.current
   }
 }`;

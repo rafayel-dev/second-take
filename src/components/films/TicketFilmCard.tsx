@@ -27,6 +27,15 @@ export function TicketFilmCard({
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuContainerRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const posterVisual = resolveFilmImage(
     film.poster ?? film.heroImage,
@@ -62,14 +71,37 @@ export function TicketFilmCard({
 
   const handleCopyLink = async () => {
     const shareUrl = `${window.location.origin}/films/${film.slug}`;
+    let didCopy = false;
+
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        didCopy = true;
+      } else {
+        const helper = document.createElement("textarea");
+        helper.value = shareUrl;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        didCopy = document.execCommand("copy");
+        document.body.removeChild(helper);
+      }
+    } catch {
+      didCopy = false;
+    }
+
+    if (didCopy) {
       setCopied(true);
-      window.setTimeout(() => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
         setCopied(false);
         setMenuOpen(false);
       }, 1100);
-    } catch {
+    } else {
       setMenuOpen(false);
     }
   };
