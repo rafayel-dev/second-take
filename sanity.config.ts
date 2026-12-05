@@ -1,6 +1,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
+import { createExclusiveEditorPickPublishAction } from "./sanity/actions/exclusiveEditorPickPublish";
 import { apiVersion, dataset, projectId } from "./sanity/env";
 import { schemaTypes } from "./sanity/schemas";
 
@@ -29,4 +30,16 @@ export default defineConfig({
     }),
     visionTool({ defaultApiVersion: apiVersion }),
   ],
+  document: {
+    actions: (prev, context) => {
+      if (context.schemaType !== "movie") {
+        return prev;
+      }
+      return prev.map((action) =>
+        action.action === "publish"
+          ? createExclusiveEditorPickPublishAction(action)
+          : action
+      );
+    },
+  },
 });
